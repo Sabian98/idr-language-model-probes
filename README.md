@@ -33,6 +33,7 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 | Figure 2, composition signatures | `composition_coefficients.csv`, `terms_function_map.csv` (AUCs of composition and ProtT5) |
 | Figure 3, per-term gains | `per_term_auc_*.csv` |
 | Figure 4, reliability, ROC curves, known and new regions | `terms_function_map.csv` (AUC, PPV, known and new counts per term), `roc_selected_terms.csv` |
+| Atlas check of the new regions (Results, section on language model embeddings) | `hpa_check.csv` (AUC of the ProtT5 and composition scores for Human Protein Atlas localization among proteins without the term, and the share placed in the compartment among flagged proteins) |
 | Figure 5, family holdout and protein context | `summary_family_*.csv`, `summary_control*.csv` (rows `plm+disorder minus comp+disorder` and `comp+disorder minus comp`), and `summary_length40_150M.csv`, `summary_length40_prott5.csv` (regions of at least 40 residues) |
 | Figure 6, region-level labels and motif tests | `per_label_8M.csv`, `summary_idr_labels_8M.csv`, `summary_mech_attribution_8M.csv` |
 | Figure 7 | `attribution_example_p04637.csv` (a and b), `attribution_auc_per_region_nls.csv` (c) |
@@ -46,6 +47,7 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
    AUPR. `python code/scripts/ismb_aupr.py` repeats these probes for every feature set and stores the average precision of every term. `python code/scripts/ismb_table1.py` assembles Table 1 from the result files.
    Function classes. `python code/scripts/ismb_function_map.py` computes the out-of-fold scores of composition and the ProtT5 embedding and from them the per-term AUC, PPV at the G-mean threshold, known and new regions, ROC curves and the composition coefficients.
    Known motifs. `python code/scripts/ismb_motif_features.py --motifs <path to MOTIFS.txt>` counts the matches of the motif and repeat patterns in every region and fits the same probe. The file is `src/utils/parameters/MOTIFS.txt` of https://github.com/IPritisanac/IDR_ES (GPL-3.0) and is not shipped here.
+   Atlas check. `python code/scripts/ismb_hpa_check.py --hpa <path to subcellular_location.tsv>` needs the subcellular location file of https://www.proteinatlas.org/download/tsv/subcellular_location.tsv.zip, which is not shipped here.
 3. Controls. `ismb_length_cutoff.py --size <model>` repeats the 150M and ProtT5 comparison within regions of at least 40 residues. `pilot_disorder_control.py --size <model>` (needs `disorder/meta_regions.csv`, rebuilt by `pilot_disorder_scores.py` from the proteome FASTA with metapredict), `pilot_family_holdout.py --size <model>` (needs `mmseqs`).
 4. Region-level labels and motif tests. `pilot_idr_labels.py`, `pilot_mech_attribution.py --size 8M`, `ismb_attribution_example.py`.
 5. Numbers and figures. `ismb_collect_numbers.py`, `figures_ismb27.py`.
