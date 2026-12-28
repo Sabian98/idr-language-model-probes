@@ -26,16 +26,15 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 |---|---|
 | Table 1 | `table1.csv` (every column), built by `code/scripts/ismb_table1.py` from the files below |
 | Table 1, hand-built features | `summary_hardened.json`, `summary_order.json`, `per_term_auc_length_composition_patterning.csv`, `per_term_auc_hand_built_features.csv` |
-| Table 1 and Figure 1c, AUPR | `summary_aupr.csv`, `aupr_per_term.csv` |
-| Table 1, language models and Figure 1b | `summary_plm.json`, `summary_plm_35M.json`, `summary_plm_150M.json`, `summary_plm_650M.json`, `summary_plm_prott5.json` (gain over composition and over the scrambled copy), per-term AUCs in `per_term_auc_*.csv` |
+| Table 1, language models | `summary_plm.json`, `summary_plm_35M.json`, `summary_plm_150M.json`, `summary_plm_650M.json`, `summary_plm_prott5.json` (gain over composition and over the scrambled copy), per-term AUCs in `per_term_auc_*.csv` |
+| Table 1 and Figure 1b and 1c | the files above and `summary_aupr.csv`, `aupr_per_term.csv` |
 | Random-initialization control | `summary_plm_8M-rand.json`, `per_term_auc_esm2_8M_random_init.csv` |
-| Figure 2 | `per_term_auc_prott5_xl.csv` |
-| Figure 3, family holdout | `summary_family_*.csv` |
-| Figure 3, adjustment for disorder scores and protein context | `summary_control*.csv` (rows `plm+disorder minus comp+disorder` and `comp+disorder minus comp`) |
-| Figure 4a, region-level labels | `per_label_8M.csv`, `summary_idr_labels_8M.csv` |
-| Figure 4b, motif tests | `summary_mech_attribution_8M.csv` |
-| Figure 5a and 5b | `attribution_example_p04637.csv` |
-| Figure 5c | `attribution_auc_per_region_nls.csv` |
+| Figure 2, composition signatures | `composition_coefficients.csv`, `terms_function_map.csv` (AUCs of composition and ProtT5) |
+| Figure 3, per-term gains | `per_term_auc_*.csv` |
+| Figure 4, reliability, ROC curves, known and new regions | `terms_function_map.csv` (AUC, PPV, known and new counts per term), `roc_selected_terms.csv` |
+| Figure 5, family holdout and protein context | `summary_family_*.csv`, `summary_control*.csv` (rows `plm+disorder minus comp+disorder` and `comp+disorder minus comp`) |
+| Figure 6, region-level labels and motif tests | `per_label_8M.csv`, `summary_idr_labels_8M.csv`, `summary_mech_attribution_8M.csv` |
+| Figure 7 | `attribution_example_p04637.csv` (a and b), `attribution_auc_per_region_nls.csv` (c) |
 | every number quoted in the text | `numbers_long.csv` (source file, entry, value) |
 
 ## Rebuilding
@@ -44,6 +43,7 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
    Model weights come from Hugging Face (`facebook/esm2_t6_8M_UR50D`, `esm2_t12_35M_UR50D`, `esm2_t30_150M_UR50D`, `esm2_t33_650M_UR50D`, `Rostlab/prot_t5_xl_half_uniref50-enc`). Set `ESM2_DIR` to the folder with the 35M and 150M checkpoints.
 2. Probes. `python code/scripts/pilot_composition_patterning.py --stage composition`, then `--stage hardened` and `--stage order`, then `python code/scripts/pilot_plm.py --stage probe`.
    AUPR. `python code/scripts/ismb_aupr.py` repeats these probes for every feature set and stores the average precision of every term. `python code/scripts/ismb_table1.py` assembles Table 1 from the result files.
+   Function classes. `python code/scripts/ismb_function_map.py` computes the out-of-fold scores of composition and the ProtT5 embedding and from them the per-term AUC, PPV at the G-mean threshold, known and new regions, ROC curves and the composition coefficients.
 3. Controls. `pilot_disorder_control.py --size <model>` (needs `disorder/meta_regions.csv`, rebuilt by `pilot_disorder_scores.py` from the proteome FASTA with metapredict), `pilot_family_holdout.py --size <model>` (needs `mmseqs`).
 4. Region-level labels and motif tests. `pilot_idr_labels.py`, `pilot_mech_attribution.py --size 8M`, `ismb_attribution_example.py`.
 5. Numbers and figures. `ismb_collect_numbers.py`, `figures_ismb27.py`.

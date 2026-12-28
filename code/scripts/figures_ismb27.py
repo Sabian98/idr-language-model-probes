@@ -317,7 +317,7 @@ def fig_terms(model='prott5', label='ProtT5-XL'):
     a = pd.read_csv(os.path.join(RES, 'plm', f'auc_plm_{model}.csv'))
     Y = np.load(os.path.join(RES, 'labels.npy')).astype(bool)
     assert Y.shape[1] == len(a), (Y.shape, len(a))
-    fig = plt.figure(figsize=(W, 3.9))
+    fig = plt.figure(figsize=(W, 3.4))
     dom = {'Molecular function': (MD, MD_L), 'Cellular component': (FIX, FIX_L)}
     # a, composition against embedding for every term
     axa = fig.add_axes([0.07, 0.44, 0.27, 0.50])
@@ -494,7 +494,7 @@ def fig_function():
     FM = os.path.join(RES, 'plm', 'function_map')
     R = pd.read_csv(os.path.join(FM, 'terms_function_map.csv'))
     roc = np.load(os.path.join(FM, 'roc_selected.npz'))
-    fig = plt.figure(figsize=(W, 5.2))
+    fig = plt.figure(figsize=(W, 4.0))
     # a, AUC against precision at a false positive rate of 1 percent
     axa = fig.add_axes([0.07, 0.56, 0.36, 0.38])
     axa.axhline(0.7, color=REF, lw=1.0, ls=(0, (3, 2)), zorder=0)
@@ -554,7 +554,7 @@ def fig_function():
     save(fig, 'fig_function')
 
 
-def fig_signatures(k=30):
+def fig_signatures(k=24):
     """Composition coefficients of the terms with the best composition AUC, grouped by residue type."""
     from scipy.cluster.hierarchy import leaves_list, linkage
     from matplotlib.colors import LinearSegmentedColormap
@@ -572,8 +572,8 @@ def fig_signatures(k=30):
     names = [n[0].upper() + n[1:] for n in names]
     ac = R.auc_comp.iloc[[top[i] for i in order]].to_numpy()
     ap = R.auc_prott5.iloc[[top[i] for i in order]].to_numpy()
-    fig = plt.figure(figsize=(W, 5.0))
-    ax = fig.add_axes([0.40, 0.07, 0.42, 0.79])
+    fig = plt.figure(figsize=(W, 4.1))
+    ax = fig.add_axes([0.40, 0.19, 0.42, 0.70])
     cm = LinearSegmentedColormap.from_list('div', [MD_L, MD, '#F7FAFC', ST, ST_L])
     vmax = np.percentile(np.abs(M), 97)
     im = ax.imshow(M, aspect='auto', cmap=cm, vmin=-vmax, vmax=vmax, interpolation='nearest')
@@ -586,16 +586,16 @@ def fig_signatures(k=30):
         s.set_visible(False)
     pos = 0
     for gname, g in groups:
-        ax.text(pos + len(g) / 2 - 0.5, -1.2, gname, ha='center', va='bottom', fontsize=5.6, color=INK)
+        ax.text(pos + len(g) / 2 - 0.5, -0.9, gname, ha='center', va='bottom', fontsize=5.6, color=INK)
         pos += len(g)
         if pos < len(cols):
             ax.axvline(pos - 0.5, color='white', lw=1.6)
-    cax = fig.add_axes([0.40, 0.935, 0.42, 0.016])
+    cax = fig.add_axes([0.40, 0.085, 0.42, 0.018])
     cb = fig.colorbar(im, cax=cax, orientation='horizontal')
     cb.set_label('Coefficient of the composition probe, per standard deviation of the residue fraction', fontsize=5.8)
     cb.ax.tick_params(labelsize=5.4, length=2)
     cb.outline.set_visible(False)
-    axr = fig.add_axes([0.84, 0.07, 0.14, 0.79], sharey=ax)
+    axr = fig.add_axes([0.84, 0.19, 0.14, 0.70], sharey=ax)
     y = np.arange(len(names))
     for yi, a, b in zip(y, ac, ap):
         axr.plot([a, b], [yi, yi], color=ST_L, lw=1.0, zorder=2)
@@ -609,7 +609,6 @@ def fig_signatures(k=30):
     axr.grid(axis='x', color=GRID, lw=0.5)
     axr.set_axisbelow(True)
     axr.legend(loc='lower right', bbox_to_anchor=(1.0, 1.0), ncol=1, fontsize=5.4, handletextpad=0.2, borderaxespad=0.2)
-    letter(ax, 'a', dx=-1.02, dy=1.07)
     save(fig, 'fig_signatures')
 
 
