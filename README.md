@@ -1,0 +1,53 @@
+# idr-language-model-probes
+
+Code and result tables for the ISMB 2027 paper "What Protein Language Models Know About Disordered Regions That Composition Does Not".
+
+The paper asks how much of the function class of a human intrinsically disordered region (IDR) can be read from composition, from hand-built order features and from the
+embeddings of protein language models (ESM-2 with 8, 35, 150 and 650 million parameters, and ProtT5-XL-UniRef50), with linear probes on 20,718 regions and 379 Gene Ontology terms.
+
+Code is released under the MIT license (see `LICENSE`). The tables are derived from public sequences and annotations (UniProt and the Gene Ontology, CC BY 4.0).
+
+## Layout
+
+| Folder | What it holds |
+|---|---|
+| `tables/` | every result table behind the paper (see the map below) |
+| `figures/` | the vector files of the figures |
+| `results/pilot_composition/` | inputs in the layout the scripts expect: `regions.csv` (region name, UniProt accession, log length, sequence), `labels.npy` (regions x 379 Gene Ontology terms, propagated), `terms.csv`, `protein_clusters.csv` (MMseqs2 clusters at 30 percent identity), `disorder/meta_regions.csv` (metapredict summaries) |
+| `results/kdd27/regions/regions.tsv` | start, end and protein length of every region (the folder name is historical) |
+| `external/` | the UniProt feature and protein-family tables used for the region-level labels and the family holdout, with their source notes |
+| `code/scripts/` | the analysis scripts as used. Run them from the repository root, for example `python code/scripts/pilot_plm.py --stage probe` |
+| `code/gaivi/` | the GPU job that embeds the sequences with every model |
+| `code/configs/paths.yaml` | relative paths, so the scripts find `results/` and `external/` |
+
+## Map from the paper to the tables
+
+| Paper | Table |
+|---|---|
+| Table 1, hand-built features | `summary_hardened.json`, `summary_order.json`, `per_term_auc_length_composition_patterning.csv`, `per_term_auc_hand_built_features.csv` |
+| Table 1, language models and Figure 1b | `summary_plm.json`, `summary_plm_35M.json`, `summary_plm_150M.json`, `summary_plm_650M.json`, `summary_plm_prott5.json` (gain over composition and over the scrambled copy), per-term AUCs in `per_term_auc_*.csv` |
+| Random-initialization control | `summary_plm_8M-rand.json`, `per_term_auc_esm2_8M_random_init.csv` |
+| Figure 2 | `per_term_auc_prott5_xl.csv` |
+| Figure 3, family holdout | `summary_family_*.csv` |
+| Figure 3, adjustment for disorder scores and protein context | `summary_control*.csv` (rows `plm+disorder minus comp+disorder` and `comp+disorder minus comp`) |
+| Figure 4a, region-level labels | `per_label_8M.csv`, `summary_idr_labels_8M.csv` |
+| Figure 4b, motif tests | `summary_mech_attribution_8M.csv` |
+| Figure 5 | `attribution_example_p04637.csv` |
+| every number quoted in the text | `numbers_long.csv` (source file, entry, value) |
+
+## Rebuilding
+
+1. Embeddings. `code/gaivi/embed.py` writes the mean-pooled last-layer embedding of every region and of one scrambled copy for each model. It needs a GPU for the 650M and ProtT5 models. The scripts read the files as `results/pilot_composition/plm/<model>_real.npz` and `<model>_scr.npz`.
+   Model weights come from Hugging Face (`facebook/esm2_t6_8M_UR50D`, `esm2_t12_35M_UR50D`, `esm2_t30_150M_UR50D`, `esm2_t33_650M_UR50D`, `Rostlab/prot_t5_xl_half_uniref50-enc`). Set `ESM2_DIR` to the folder with the 35M and 150M checkpoints.
+2. Probes. `python code/scripts/pilot_composition_patterning.py --stage composition`, then `--stage hardened` and `--stage order`, then `python code/scripts/pilot_plm.py --stage probe`.
+3. Controls. `pilot_disorder_control.py --size <model>` (needs `disorder/meta_regions.csv`, rebuilt by `pilot_disorder_scores.py` from the proteome FASTA with metapredict), `pilot_family_holdout.py --size <model>` (needs `mmseqs`).
+4. Region-level labels and motif tests. `pilot_idr_labels.py`, `pilot_mech_attribution.py --size 8M`, `ismb_attribution_example.py`.
+5. Numbers and figures. `ismb_collect_numbers.py`, `figures_ismb27.py`.
+
+Check. Rebuilding the composition baseline from the shipped inputs gives a median AUC of 0.6045 over the 379 terms, as in `summary_hardened.json`, and the per-term AUCs agree with `per_term_auc_length_composition_patterning.csv` to within 0.002 for 368 of 379 terms (at most 0.007), the rest being numerical noise of the solver.
+
+The inputs of the label stage (`--stage labels` of `pilot_composition_patterning.py`) are the Gene Ontology file `go-basic.obo` of July 26, 2026 and the UniProt annotation file of release 2026_04, which are public. Its outputs are shipped here.
+
+## Requirements
+
+Python with NumPy, pandas, SciPy, scikit-learn, PyTorch, Transformers and PyYAML, MMseqs2 for the clusters, and metapredict version 3 for disorder scores. ProtT5-XL-UniRef50 has no license on its model card.

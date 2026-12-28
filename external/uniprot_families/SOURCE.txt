@@ -1,0 +1,6 @@
+Source: https://rest.uniprot.org/uniprotkb/stream (UniProt REST API), query (proteome:UP000005640) AND (reviewed:true), format tsv, compressed
+Fields: accession, protein_families, xref_pfam, xref_interpro
+Downloaded: 2026-12-27 (anonymous, no personal data in the request)
+File: human_families.tsv.gz  505053 bytes  sha256 5875b2c42dc69893af4b5424647ee8e6f32de4c0da32c33c90af665a4f963fd0
+Use: grouping folds by protein family (family-level holdout) in the composition and language-model pilot.
+License: UniProt data are released under CC BY 4.0 (UniProt's published policy; not re-read from the site today).

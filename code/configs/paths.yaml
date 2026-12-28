@@ -1,0 +1,3 @@
+# Run every script from the repository root, for example: python code/scripts/pilot_plm.py --stage probe
+results_root: results
+project_root: .

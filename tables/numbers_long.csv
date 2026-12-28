@@ -1,0 +1,1057 @@
+source,path,value
+summary_hardened.json,folds,grouped by mmseqs cluster at 30 percent identity (protein level)
+summary_hardened.json,clusters,7438
+summary_hardened.json,draws,100
+summary_hardened.json,logit/gain/mean,0.0005135461873181663
+summary_hardened.json,logit/gain/median,0.0012565034266587283
+summary_hardened.json,logit/gain/mean_ci[0],-0.0015250811069716238
+summary_hardened.json,logit/gain/mean_ci[1],0.001676063673979924
+summary_hardened.json,logit/gain/median_ci[0],-0.0012936417120015115
+summary_hardened.json,logit/gain/median_ci[1],0.0027214704246170526
+summary_hardened.json,logit/gain/terms_ci_above_zero,56
+summary_hardened.json,logit/gain/terms,379
+summary_hardened.json,logit/net_gain/mean,0.011250527399590633
+summary_hardened.json,logit/net_gain/median,0.010416262815140853
+summary_hardened.json,logit/net_gain/mean_ci[0],0.009061776741855685
+summary_hardened.json,logit/net_gain/mean_ci[1],0.012777471634611064
+summary_hardened.json,logit/net_gain/median_ci[0],0.008286051467501065
+summary_hardened.json,logit/net_gain/median_ci[1],0.01232062812915522
+summary_hardened.json,logit/net_gain/terms_ci_above_zero,140
+summary_hardened.json,logit/net_gain/terms,379
+summary_hardened.json,logit/scr_gain/mean,-0.010736981212272468
+summary_hardened.json,logit/scr_gain/median,-0.008555459998504378
+summary_hardened.json,logit/scr_gain/mean_ci[0],-0.012154344326049404
+summary_hardened.json,logit/scr_gain/mean_ci[1],-0.00945375633581385
+summary_hardened.json,logit/scr_gain/median_ci[0],-0.009775126510109417
+summary_hardened.json,logit/scr_gain/median_ci[1],-0.006917515776718237
+summary_hardened.json,logit/scr_gain/terms_ci_above_zero,1
+summary_hardened.json,logit/scr_gain/terms,379
+summary_hardened.json,logit/median_auc/length,0.5191061874695391
+summary_hardened.json,logit/median_auc/comp,0.6045426935374474
+summary_hardened.json,logit/median_auc/comp_pat,0.6049098313225046
+summary_hardened.json,logit/median_auc/comp_pat_scr,0.5967270389908418
+summary_hardened.json,boost/gain/mean,0.0016644505323367407
+summary_hardened.json,boost/gain/median,0.0029933213754953503
+summary_hardened.json,boost/gain/mean_ci[0],0.00011015482688408811
+summary_hardened.json,boost/gain/mean_ci[1],0.0032799931212786405
+summary_hardened.json,boost/gain/median_ci[0],0.0007343068930657365
+summary_hardened.json,boost/gain/median_ci[1],0.004311489841662913
+summary_hardened.json,boost/gain/terms_ci_above_zero,56
+summary_hardened.json,boost/gain/terms,379
+summary_hardened.json,boost/net_gain/mean,0.011508718504470042
+summary_hardened.json,boost/net_gain/median,0.011506820184877697
+summary_hardened.json,boost/net_gain/mean_ci[0],0.009736763891733086
+summary_hardened.json,boost/net_gain/mean_ci[1],0.013060047641818407
+summary_hardened.json,boost/net_gain/median_ci[0],0.008823710368774976
+summary_hardened.json,boost/net_gain/median_ci[1],0.01290859746504779
+summary_hardened.json,boost/net_gain/terms_ci_above_zero,121
+summary_hardened.json,boost/net_gain/terms,379
+summary_hardened.json,boost/scr_gain/mean,-0.009844267972133298
+summary_hardened.json,boost/scr_gain/median,-0.007411743586141273
+summary_hardened.json,boost/scr_gain/mean_ci[0],-0.011058452682855022
+summary_hardened.json,boost/scr_gain/mean_ci[1],-0.008144547264610644
+summary_hardened.json,boost/scr_gain/median_ci[0],-0.009295011010939186
+summary_hardened.json,boost/scr_gain/median_ci[1],-0.006107807578136607
+summary_hardened.json,boost/scr_gain/terms_ci_above_zero,3
+summary_hardened.json,boost/scr_gain/terms,379
+summary_hardened.json,boost/median_auc/comp,0.6029091933333912
+summary_hardened.json,boost/median_auc/comp_pat,0.6008542856694905
+summary_hardened.json,boost/median_auc/comp_pat_scr,0.5945917721072768
+summary_order.json,terms_all,379
+summary_order.json,terms_boost,213
+summary_order.json,draws,100
+summary_order.json,folds,mmseqs clusters at 30 percent identity
+summary_order.json,logit/median_auc/comp,0.604535933073008
+summary_order.json,logit/median_auc/nard,0.6052563433551876
+summary_order.json,logit/median_auc/dip8,0.6005118820326135
+summary_order.json,logit/median_auc/dip20,0.5857150921789062
+summary_order.json,logit/median_auc/patch,0.6012334849630275
+summary_order.json,logit/median_auc/period,0.6081457570337109
+summary_order.json,logit/median_auc/allord,0.6017955099236252
+summary_order.json,logit/median_auc/nard_scr,0.5967910991516043
+summary_order.json,logit/median_auc/dip8_scr,0.585794097682591
+summary_order.json,logit/median_auc/dip20_scr,0.5587026985495621
+summary_order.json,logit/median_auc/patch_scr,0.593735118795209
+summary_order.json,logit/median_auc/period_scr,0.6064168180252932
+summary_order.json,logit/median_auc/allord_scr,0.5792892784180108
+summary_order.json,logit/nard_gain/mean,0.0012566976573416305
+summary_order.json,logit/nard_gain/median,0.0017471087584026712
+summary_order.json,logit/nard_gain/mean_ci[0],-0.0007457366660207403
+summary_order.json,logit/nard_gain/mean_ci[1],0.002391386584387428
+summary_order.json,logit/nard_gain/terms_ci_above_zero,60
+summary_order.json,logit/nard_gain/terms,379
+summary_order.json,logit/nard_gain/terms_gain_above_0.02,21
+summary_order.json,logit/nard_net_gain/mean,0.011604547485637186
+summary_order.json,logit/nard_net_gain/median,0.010353526496983845
+summary_order.json,logit/nard_net_gain/mean_ci[0],0.009545824101113693
+summary_order.json,logit/nard_net_gain/mean_ci[1],0.013042725030728808
+summary_order.json,logit/nard_net_gain/terms_ci_above_zero,148
+summary_order.json,logit/nard_net_gain/terms,379
+summary_order.json,logit/nard_net_gain/terms_gain_above_0.02,93
+summary_order.json,logit/dip8_gain/mean,-0.003961216414715971
+summary_order.json,logit/dip8_gain/median,-0.0035653713959805655
+summary_order.json,logit/dip8_gain/mean_ci[0],-0.006182924264760357
+summary_order.json,logit/dip8_gain/mean_ci[1],-0.0016183895136096162
+summary_order.json,logit/dip8_gain/terms_ci_above_zero,40
+summary_order.json,logit/dip8_gain/terms,379
+summary_order.json,logit/dip8_gain/terms_gain_above_0.02,14
+summary_order.json,logit/dip8_net_gain/mean,0.012207155146223949
+summary_order.json,logit/dip8_net_gain/median,0.013365804140586302
+summary_order.json,logit/dip8_net_gain/mean_ci[0],0.009160181591979944
+summary_order.json,logit/dip8_net_gain/mean_ci[1],0.014833934309979072
+summary_order.json,logit/dip8_net_gain/terms_ci_above_zero,143
+summary_order.json,logit/dip8_net_gain/terms,379
+summary_order.json,logit/dip8_net_gain/terms_gain_above_0.02,109
+summary_order.json,logit/dip20_gain/mean,-0.017011751624498198
+summary_order.json,logit/dip20_gain/median,-0.01540678600848211
+summary_order.json,logit/dip20_gain/mean_ci[0],-0.02171082459262798
+summary_order.json,logit/dip20_gain/mean_ci[1],-0.012612626736129142
+summary_order.json,logit/dip20_gain/terms_ci_above_zero,18
+summary_order.json,logit/dip20_gain/terms,379
+summary_order.json,logit/dip20_gain/terms_gain_above_0.02,32
+summary_order.json,logit/dip20_net_gain/mean,0.026574174023716278
+summary_order.json,logit/dip20_net_gain/median,0.02741903050953831
+summary_order.json,logit/dip20_net_gain/mean_ci[0],0.02261002962019865
+summary_order.json,logit/dip20_net_gain/mean_ci[1],0.030209895173632585
+summary_order.json,logit/dip20_net_gain/terms_ci_above_zero,198
+summary_order.json,logit/dip20_net_gain/terms,379
+summary_order.json,logit/dip20_net_gain/terms_gain_above_0.02,253
+summary_order.json,logit/patch_gain/mean,-0.0021113455095293433
+summary_order.json,logit/patch_gain/median,-0.0012184129965222557
+summary_order.json,logit/patch_gain/mean_ci[0],-0.004165482771795472
+summary_order.json,logit/patch_gain/mean_ci[1],-0.0001551167652581162
+summary_order.json,logit/patch_gain/terms_ci_above_zero,45
+summary_order.json,logit/patch_gain/terms,379
+summary_order.json,logit/patch_gain/terms_gain_above_0.02,17
+summary_order.json,logit/patch_net_gain/mean,0.006245738334761511
+summary_order.json,logit/patch_net_gain/median,0.006524063106554512
+summary_order.json,logit/patch_net_gain/mean_ci[0],0.003552315507523405
+summary_order.json,logit/patch_net_gain/mean_ci[1],0.008303558642431395
+summary_order.json,logit/patch_net_gain/terms_ci_above_zero,94
+summary_order.json,logit/patch_net_gain/terms,379
+summary_order.json,logit/patch_net_gain/terms_gain_above_0.02,46
+summary_order.json,logit/period_gain/mean,0.005387463120582307
+summary_order.json,logit/period_gain/median,0.002636203866432374
+summary_order.json,logit/period_gain/mean_ci[0],0.00408035451462831
+summary_order.json,logit/period_gain/mean_ci[1],0.0069427344986842145
+summary_order.json,logit/period_gain/terms_ci_above_zero,90
+summary_order.json,logit/period_gain/terms,379
+summary_order.json,logit/period_gain/terms_gain_above_0.02,42
+summary_order.json,logit/period_net_gain/mean,0.006223645895153643
+summary_order.json,logit/period_net_gain/median,0.003816158149300808
+summary_order.json,logit/period_net_gain/mean_ci[0],0.004504131520474051
+summary_order.json,logit/period_net_gain/mean_ci[1],0.007779345881600667
+summary_order.json,logit/period_net_gain/terms_ci_above_zero,78
+summary_order.json,logit/period_net_gain/terms,379
+summary_order.json,logit/period_net_gain/terms_gain_above_0.02,40
+summary_order.json,logit/allord_gain/mean,-0.0023661758000482827
+summary_order.json,logit/allord_gain/median,-0.003554317790920747
+summary_order.json,logit/allord_gain/mean_ci[0],-0.0046136088514104985
+summary_order.json,logit/allord_gain/mean_ci[1],-0.0001265299671199225
+summary_order.json,logit/allord_gain/terms_ci_above_zero,69
+summary_order.json,logit/allord_gain/terms,379
+summary_order.json,logit/allord_gain/terms_gain_above_0.02,63
+summary_order.json,logit/allord_net_gain/mean,0.01954826577975669
+summary_order.json,logit/allord_net_gain/median,0.01922247330352489
+summary_order.json,logit/allord_net_gain/mean_ci[0],0.01573500797012959
+summary_order.json,logit/allord_net_gain/mean_ci[1],0.02185981070140236
+summary_order.json,logit/allord_net_gain/terms_ci_above_zero,163
+summary_order.json,logit/allord_net_gain/terms,379
+summary_order.json,logit/allord_net_gain/terms_gain_above_0.02,178
+summary_order.json,boost/median_auc/comp,0.6070229548294422
+summary_order.json,boost/median_auc/nard,0.6052159672521201
+summary_order.json,boost/median_auc/dip8,0.5966776699610065
+summary_order.json,boost/median_auc/patch,0.607629983189629
+summary_order.json,boost/median_auc/period,0.6000322605873382
+summary_order.json,boost/median_auc/allord,0.599816799284855
+summary_order.json,boost/median_auc/nard_scr,0.6019104681244478
+summary_order.json,boost/median_auc/dip8_scr,0.5898730947041585
+summary_order.json,boost/median_auc/patch_scr,0.602335587033759
+summary_order.json,boost/median_auc/period_scr,0.6000057225877594
+summary_order.json,boost/median_auc/allord_scr,0.5866395910713642
+summary_order.json,boost/nard_gain/mean,0.00248141355873699
+summary_order.json,boost/nard_gain/median,0.003728623809773346
+summary_order.json,boost/nard_gain/mean_ci[0],0.0009228268367484638
+summary_order.json,boost/nard_gain/mean_ci[1],0.004325291213500376
+summary_order.json,boost/nard_gain/terms_ci_above_zero,44
+summary_order.json,boost/nard_gain/terms,213
+summary_order.json,boost/nard_gain/terms_gain_above_0.02,3
+summary_order.json,boost/nard_net_gain/mean,0.009556721024271027
+summary_order.json,boost/nard_net_gain/median,0.009879908870336629
+summary_order.json,boost/nard_net_gain/mean_ci[0],0.007574986675477631
+summary_order.json,boost/nard_net_gain/mean_ci[1],0.011198136336823048
+summary_order.json,boost/nard_net_gain/terms_ci_above_zero,86
+summary_order.json,boost/nard_net_gain/terms,213
+summary_order.json,boost/nard_net_gain/terms_gain_above_0.02,33
+summary_order.json,boost/dip8_gain/mean,-0.011062720277014378
+summary_order.json,boost/dip8_gain/median,-0.00972840315639989
+summary_order.json,boost/dip8_gain/mean_ci[0],-0.013144740791077707
+summary_order.json,boost/dip8_gain/mean_ci[1],-0.008492442798515208
+summary_order.json,boost/dip8_gain/terms_ci_above_zero,4
+summary_order.json,boost/dip8_gain/terms,213
+summary_order.json,boost/dip8_gain/terms_gain_above_0.02,0
+summary_order.json,boost/dip8_net_gain/mean,0.007289720210711277
+summary_order.json,boost/dip8_net_gain/median,0.006921016353539811
+summary_order.json,boost/dip8_net_gain/mean_ci[0],0.005255481978099994
+summary_order.json,boost/dip8_net_gain/mean_ci[1],0.009285042954867337
+summary_order.json,boost/dip8_net_gain/terms_ci_above_zero,62
+summary_order.json,boost/dip8_net_gain/terms,213
+summary_order.json,boost/dip8_net_gain/terms_gain_above_0.02,25
+summary_order.json,boost/patch_gain/mean,0.0026531534310780228
+summary_order.json,boost/patch_gain/median,0.003132184502977031
+summary_order.json,boost/patch_gain/mean_ci[0],0.0012260212179823603
+summary_order.json,boost/patch_gain/mean_ci[1],0.0041242826719362375
+summary_order.json,boost/patch_gain/terms_ci_above_zero,48
+summary_order.json,boost/patch_gain/terms,213
+summary_order.json,boost/patch_gain/terms_gain_above_0.02,5
+summary_order.json,boost/patch_net_gain/mean,0.007689297757606188
+summary_order.json,boost/patch_net_gain/median,0.008341269991585243
+summary_order.json,boost/patch_net_gain/mean_ci[0],0.006059827089517414
+summary_order.json,boost/patch_net_gain/mean_ci[1],0.009732047054259507
+summary_order.json,boost/patch_net_gain/terms_ci_above_zero,80
+summary_order.json,boost/patch_net_gain/terms,213
+summary_order.json,boost/patch_net_gain/terms_gain_above_0.02,20
+summary_order.json,boost/period_gain/mean,-0.002484614601413341
+summary_order.json,boost/period_gain/median,-0.0025931378760227775
+summary_order.json,boost/period_gain/mean_ci[0],-0.004018518634460179
+summary_order.json,boost/period_gain/mean_ci[1],-0.0010981496720418797
+summary_order.json,boost/period_gain/terms_ci_above_zero,8
+summary_order.json,boost/period_gain/terms,213
+summary_order.json,boost/period_gain/terms_gain_above_0.02,2
+summary_order.json,boost/period_net_gain/mean,0.0036189763267581087
+summary_order.json,boost/period_net_gain/median,0.0034922878997237783
+summary_order.json,boost/period_net_gain/mean_ci[0],0.0016947973235904052
+summary_order.json,boost/period_net_gain/mean_ci[1],0.005190597101575204
+summary_order.json,boost/period_net_gain/terms_ci_above_zero,32
+summary_order.json,boost/period_net_gain/terms,213
+summary_order.json,boost/period_net_gain/terms_gain_above_0.02,8
+summary_order.json,boost/allord_gain/mean,-0.004067552731838288
+summary_order.json,boost/allord_gain/median,-0.003393392810685847
+summary_order.json,boost/allord_gain/mean_ci[0],-0.006345742908719461
+summary_order.json,boost/allord_gain/mean_ci[1],-0.0016156999513669296
+summary_order.json,boost/allord_gain/terms_ci_above_zero,36
+summary_order.json,boost/allord_gain/terms,213
+summary_order.json,boost/allord_gain/terms_gain_above_0.02,2
+summary_order.json,boost/allord_net_gain/mean,0.015479803444475682
+summary_order.json,boost/allord_net_gain/median,0.01639231033496935
+summary_order.json,boost/allord_net_gain/mean_ci[0],0.013049426660379922
+summary_order.json,boost/allord_net_gain/mean_ci[1],0.017844174083064452
+summary_order.json,boost/allord_net_gain/terms_ci_above_zero,94
+summary_order.json,boost/allord_net_gain/terms,213
+summary_order.json,boost/allord_net_gain/terms_gain_above_0.02,85
+plm/summary_plm.json,median_auc/comp,0.604535933073008
+plm/summary_plm.json,median_auc/plm_last,0.6516397384555757
+plm/summary_plm.json,median_auc/plm_last_scr,0.6077568879301892
+plm/summary_plm.json,median_auc/plm_mid,0.6392916686214956
+plm/summary_plm.json,median_auc/plm_mid_scr,0.6061427163688847
+plm/summary_plm.json,plm_last_gain/mean,0.05124477957835276
+plm/summary_plm.json,plm_last_gain/median,0.04872763731903673
+plm/summary_plm.json,plm_last_gain/mean_ci[0],0.0470467511180115
+plm/summary_plm.json,plm_last_gain/mean_ci[1],0.0541641762612751
+plm/summary_plm.json,plm_last_gain/terms_ci_above_zero,299
+plm/summary_plm.json,plm_last_gain/terms,379
+plm/summary_plm.json,plm_last_gain/terms_gain_above_0.02,320
+plm/summary_plm.json,plm_last_net_gain/mean,0.04412168680595415
+plm/summary_plm.json,plm_last_net_gain/median,0.04307082929705697
+plm/summary_plm.json,plm_last_net_gain/mean_ci[0],0.04029749679629698
+plm/summary_plm.json,plm_last_net_gain/mean_ci[1],0.046970667038777864
+plm/summary_plm.json,plm_last_net_gain/terms_ci_above_zero,307
+plm/summary_plm.json,plm_last_net_gain/terms,379
+plm/summary_plm.json,plm_last_net_gain/terms_gain_above_0.02,332
+plm/summary_plm.json,plm_mid_gain/mean,0.041858680691537115
+plm/summary_plm.json,plm_mid_gain/median,0.040528651794470405
+plm/summary_plm.json,plm_mid_gain/mean_ci[0],0.037568064736138475
+plm/summary_plm.json,plm_mid_gain/mean_ci[1],0.044184763799366915
+plm/summary_plm.json,plm_mid_gain/terms_ci_above_zero,252
+plm/summary_plm.json,plm_mid_gain/terms,379
+plm/summary_plm.json,plm_mid_gain/terms_gain_above_0.02,282
+plm/summary_plm.json,plm_mid_net_gain/mean,0.03709054821055713
+plm/summary_plm.json,plm_mid_net_gain/median,0.0364061150905417
+plm/summary_plm.json,plm_mid_net_gain/mean_ci[0],0.0329329507726354
+plm/summary_plm.json,plm_mid_net_gain/mean_ci[1],0.04016129120314309
+plm/summary_plm.json,plm_mid_net_gain/terms_ci_above_zero,274
+plm/summary_plm.json,plm_mid_net_gain/terms,379
+plm/summary_plm.json,plm_mid_net_gain/terms_gain_above_0.02,297
+plm/summary_plm_35M.json,median_auc/comp,0.604535933073008
+plm/summary_plm_35M.json,median_auc/plm_last,0.6554312369005784
+plm/summary_plm_35M.json,median_auc/plm_last_scr,0.6069405883809748
+plm/summary_plm_35M.json,median_auc/plm_mid,0.6543112557856757
+plm/summary_plm_35M.json,median_auc/plm_mid_scr,0.5950552192497125
+plm/summary_plm_35M.json,plm_last_gain/mean,0.058023700144998906
+plm/summary_plm_35M.json,plm_last_gain/median,0.055405423983313384
+plm/summary_plm_35M.json,plm_last_gain/mean_ci[0],0.05378077565085497
+plm/summary_plm_35M.json,plm_last_gain/mean_ci[1],0.061888790245913684
+plm/summary_plm_35M.json,plm_last_gain/terms_ci_above_zero,302
+plm/summary_plm_35M.json,plm_last_gain/terms,379
+plm/summary_plm_35M.json,plm_last_gain/terms_gain_above_0.02,335
+plm/summary_plm_35M.json,plm_last_net_gain/mean,0.05104293591319611
+plm/summary_plm_35M.json,plm_last_net_gain/median,0.04898987243744124
+plm/summary_plm_35M.json,plm_last_net_gain/mean_ci[0],0.04691952722011781
+plm/summary_plm_35M.json,plm_last_net_gain/mean_ci[1],0.0550995393732004
+plm/summary_plm_35M.json,plm_last_net_gain/terms_ci_above_zero,317
+plm/summary_plm_35M.json,plm_last_net_gain/terms,379
+plm/summary_plm_35M.json,plm_last_net_gain/terms_gain_above_0.02,336
+plm/summary_plm_35M.json,plm_mid_gain/mean,0.052487077787191756
+plm/summary_plm_35M.json,plm_mid_gain/median,0.04723832442915821
+plm/summary_plm_35M.json,plm_mid_gain/mean_ci[0],0.04817419137736141
+plm/summary_plm_35M.json,plm_mid_gain/mean_ci[1],0.056796811430364504
+plm/summary_plm_35M.json,plm_mid_gain/terms_ci_above_zero,273
+plm/summary_plm_35M.json,plm_mid_gain/terms,379
+plm/summary_plm_35M.json,plm_mid_gain/terms_gain_above_0.02,288
+plm/summary_plm_35M.json,plm_mid_net_gain/mean,0.05814952838985199
+plm/summary_plm_35M.json,plm_mid_net_gain/median,0.053709231719118455
+plm/summary_plm_35M.json,plm_mid_net_gain/mean_ci[0],0.05420562721423692
+plm/summary_plm_35M.json,plm_mid_net_gain/mean_ci[1],0.0626469857526812
+plm/summary_plm_35M.json,plm_mid_net_gain/terms_ci_above_zero,322
+plm/summary_plm_35M.json,plm_mid_net_gain/terms,379
+plm/summary_plm_35M.json,plm_mid_net_gain/terms_gain_above_0.02,350
+plm/summary_plm_150M.json,median_auc/comp,0.604535933073008
+plm/summary_plm_150M.json,median_auc/plm_last,0.6667208737144301
+plm/summary_plm_150M.json,median_auc/plm_last_scr,0.5998326362702582
+plm/summary_plm_150M.json,median_auc/plm_mid,0.6566752593632582
+plm/summary_plm_150M.json,median_auc/plm_mid_scr,0.5854314823594484
+plm/summary_plm_150M.json,plm_last_gain/mean,0.06609995330687424
+plm/summary_plm_150M.json,plm_last_gain/median,0.06197931596433126
+plm/summary_plm_150M.json,plm_last_gain/mean_ci[0],0.06126129185653409
+plm/summary_plm_150M.json,plm_last_gain/mean_ci[1],0.07004483016194009
+plm/summary_plm_150M.json,plm_last_gain/terms_ci_above_zero,323
+plm/summary_plm_150M.json,plm_last_gain/terms,379
+plm/summary_plm_150M.json,plm_last_gain/terms_gain_above_0.02,346
+plm/summary_plm_150M.json,plm_last_net_gain/mean,0.0655707701338203
+plm/summary_plm_150M.json,plm_last_net_gain/median,0.06471384221707777
+plm/summary_plm_150M.json,plm_last_net_gain/mean_ci[0],0.06139756925575034
+plm/summary_plm_150M.json,plm_last_net_gain/mean_ci[1],0.06944568584200923
+plm/summary_plm_150M.json,plm_last_net_gain/terms_ci_above_zero,351
+plm/summary_plm_150M.json,plm_last_net_gain/terms,379
+plm/summary_plm_150M.json,plm_last_net_gain/terms_gain_above_0.02,362
+plm/summary_plm_150M.json,plm_mid_gain/mean,0.05631267191536775
+plm/summary_plm_150M.json,plm_mid_gain/median,0.05279513543911052
+plm/summary_plm_150M.json,plm_mid_gain/mean_ci[0],0.05155896556217494
+plm/summary_plm_150M.json,plm_mid_gain/mean_ci[1],0.060179686578862183
+plm/summary_plm_150M.json,plm_mid_gain/terms_ci_above_zero,286
+plm/summary_plm_150M.json,plm_mid_gain/terms,379
+plm/summary_plm_150M.json,plm_mid_gain/terms_gain_above_0.02,312
+plm/summary_plm_150M.json,plm_mid_net_gain/mean,0.07131933851384793
+plm/summary_plm_150M.json,plm_mid_net_gain/median,0.07077140996193942
+plm/summary_plm_150M.json,plm_mid_net_gain/mean_ci[0],0.0673500822131466
+plm/summary_plm_150M.json,plm_mid_net_gain/mean_ci[1],0.07476017201264636
+plm/summary_plm_150M.json,plm_mid_net_gain/terms_ci_above_zero,345
+plm/summary_plm_150M.json,plm_mid_net_gain/terms,379
+plm/summary_plm_150M.json,plm_mid_net_gain/terms_gain_above_0.02,363
+plm/summary_plm_650M.json,median_auc/comp,0.604535933073008
+plm/summary_plm_650M.json,median_auc/plm_last,0.6650972785766429
+plm/summary_plm_650M.json,median_auc/plm_last_scr,0.590898212286574
+plm/summary_plm_650M.json,median_auc/plm_mid,0.6516218860635641
+plm/summary_plm_650M.json,median_auc/plm_mid_scr,0.5719110350041808
+plm/summary_plm_650M.json,plm_last_gain/mean,0.06407769882363128
+plm/summary_plm_650M.json,plm_last_gain/median,0.05927667362143674
+plm/summary_plm_650M.json,plm_last_gain/mean_ci[0],0.058900638212355326
+plm/summary_plm_650M.json,plm_last_gain/mean_ci[1],0.06897356183084966
+plm/summary_plm_650M.json,plm_last_gain/terms_ci_above_zero,304
+plm/summary_plm_650M.json,plm_last_gain/terms,379
+plm/summary_plm_650M.json,plm_last_gain/terms_gain_above_0.02,334
+plm/summary_plm_650M.json,plm_last_net_gain/mean,0.07539415017729101
+plm/summary_plm_650M.json,plm_last_net_gain/median,0.07247322612772722
+plm/summary_plm_650M.json,plm_last_net_gain/mean_ci[0],0.07081440533970346
+plm/summary_plm_650M.json,plm_last_net_gain/mean_ci[1],0.07996450030781208
+plm/summary_plm_650M.json,plm_last_net_gain/terms_ci_above_zero,355
+plm/summary_plm_650M.json,plm_last_net_gain/terms,379
+plm/summary_plm_650M.json,plm_last_net_gain/terms_gain_above_0.02,369
+plm/summary_plm_650M.json,plm_mid_gain/mean,0.05051766011958654
+plm/summary_plm_650M.json,plm_mid_gain/median,0.04836248804083043
+plm/summary_plm_650M.json,plm_mid_gain/mean_ci[0],0.04550653419301489
+plm/summary_plm_650M.json,plm_mid_gain/mean_ci[1],0.055772507963028274
+plm/summary_plm_650M.json,plm_mid_gain/terms_ci_above_zero,254
+plm/summary_plm_650M.json,plm_mid_gain/terms,379
+plm/summary_plm_650M.json,plm_mid_gain/terms_gain_above_0.02,289
+plm/summary_plm_650M.json,plm_mid_net_gain/mean,0.08072365070525078
+plm/summary_plm_650M.json,plm_mid_net_gain/median,0.07915411779371706
+plm/summary_plm_650M.json,plm_mid_net_gain/mean_ci[0],0.07581696316919471
+plm/summary_plm_650M.json,plm_mid_net_gain/mean_ci[1],0.0856602996026327
+plm/summary_plm_650M.json,plm_mid_net_gain/terms_ci_above_zero,353
+plm/summary_plm_650M.json,plm_mid_net_gain/terms,379
+plm/summary_plm_650M.json,plm_mid_net_gain/terms_gain_above_0.02,366
+plm/summary_plm_prott5.json,median_auc/comp,0.604535933073008
+plm/summary_plm_prott5.json,median_auc/plm_last,0.6682406191500656
+plm/summary_plm_prott5.json,median_auc/plm_last_scr,0.5782980305240714
+plm/summary_plm_prott5.json,median_auc/plm_mid,0.6637206176040882
+plm/summary_plm_prott5.json,median_auc/plm_mid_scr,0.5871867588109149
+plm/summary_plm_prott5.json,plm_last_gain/mean,0.07074556677867765
+plm/summary_plm_prott5.json,plm_last_gain/median,0.06471442245523917
+plm/summary_plm_prott5.json,plm_last_gain/mean_ci[0],0.06343993821434901
+plm/summary_plm_prott5.json,plm_last_gain/mean_ci[1],0.07881919083548598
+plm/summary_plm_prott5.json,plm_last_gain/terms_ci_above_zero,317
+plm/summary_plm_prott5.json,plm_last_gain/terms,379
+plm/summary_plm_prott5.json,plm_last_gain/terms_gain_above_0.02,342
+plm/summary_plm_prott5.json,plm_last_net_gain/mean,0.0934671012146657
+plm/summary_plm_prott5.json,plm_last_net_gain/median,0.09010863535151648
+plm/summary_plm_prott5.json,plm_last_net_gain/mean_ci[0],0.08627825731815233
+plm/summary_plm_prott5.json,plm_last_net_gain/mean_ci[1],0.10110183979238455
+plm/summary_plm_prott5.json,plm_last_net_gain/terms_ci_above_zero,369
+plm/summary_plm_prott5.json,plm_last_net_gain/terms,379
+plm/summary_plm_prott5.json,plm_last_net_gain/terms_gain_above_0.02,375
+plm/summary_plm_prott5.json,plm_mid_gain/mean,0.06362072355680695
+plm/summary_plm_prott5.json,plm_mid_gain/median,0.05952333765639384
+plm/summary_plm_prott5.json,plm_mid_gain/mean_ci[0],0.05610054518751324
+plm/summary_plm_prott5.json,plm_mid_gain/mean_ci[1],0.07144394962217941
+plm/summary_plm_prott5.json,plm_mid_gain/terms_ci_above_zero,298
+plm/summary_plm_prott5.json,plm_mid_gain/terms,379
+plm/summary_plm_prott5.json,plm_mid_gain/terms_gain_above_0.02,324
+plm/summary_plm_prott5.json,plm_mid_net_gain/mean,0.0779532705162588
+plm/summary_plm_prott5.json,plm_mid_net_gain/median,0.07558633848970109
+plm/summary_plm_prott5.json,plm_mid_net_gain/mean_ci[0],0.07122209405420048
+plm/summary_plm_prott5.json,plm_mid_net_gain/mean_ci[1],0.08573669581226062
+plm/summary_plm_prott5.json,plm_mid_net_gain/terms_ci_above_zero,346
+plm/summary_plm_prott5.json,plm_mid_net_gain/terms,379
+plm/summary_plm_prott5.json,plm_mid_net_gain/terms_gain_above_0.02,370
+plm/summary_plm_8M-rand.json,median_auc/comp,0.604535933073008
+plm/summary_plm_8M-rand.json,median_auc/plm_last,0.6150589300301808
+plm/summary_plm_8M-rand.json,median_auc/plm_last_scr,0.6153433073468223
+plm/summary_plm_8M-rand.json,median_auc/plm_mid,0.6129154695024949
+plm/summary_plm_8M-rand.json,median_auc/plm_mid_scr,0.6124548371518571
+plm/summary_plm_8M-rand.json,plm_last_gain/mean,0.014254806991223388
+plm/summary_plm_8M-rand.json,plm_last_gain/median,0.011992530037403193
+plm/summary_plm_8M-rand.json,plm_last_gain/mean_ci[0],0.011605500848735708
+plm/summary_plm_8M-rand.json,plm_last_gain/mean_ci[1],0.016322372523637274
+plm/summary_plm_8M-rand.json,plm_last_gain/terms_ci_above_zero,150
+plm/summary_plm_8M-rand.json,plm_last_gain/terms,379
+plm/summary_plm_8M-rand.json,plm_last_gain/terms_gain_above_0.02,128
+plm/summary_plm_8M-rand.json,plm_last_net_gain/mean,-0.00014148811299397206
+plm/summary_plm_8M-rand.json,plm_last_net_gain/median,-0.00010609396229122048
+plm/summary_plm_8M-rand.json,plm_last_net_gain/mean_ci[0],-0.0003120567348320238
+plm/summary_plm_8M-rand.json,plm_last_net_gain/mean_ci[1],3.568077331082967e-05
+plm/summary_plm_8M-rand.json,plm_last_net_gain/terms_ci_above_zero,20
+plm/summary_plm_8M-rand.json,plm_last_net_gain/terms,379
+plm/summary_plm_8M-rand.json,plm_last_net_gain/terms_gain_above_0.02,0
+plm/summary_plm_8M-rand.json,plm_mid_gain/mean,0.014108334156442751
+plm/summary_plm_8M-rand.json,plm_mid_gain/median,0.011540399756076236
+plm/summary_plm_8M-rand.json,plm_mid_gain/mean_ci[0],0.011737082648237824
+plm/summary_plm_8M-rand.json,plm_mid_gain/mean_ci[1],0.01619567504237088
+plm/summary_plm_8M-rand.json,plm_mid_gain/terms_ci_above_zero,143
+plm/summary_plm_8M-rand.json,plm_mid_gain/terms,379
+plm/summary_plm_8M-rand.json,plm_mid_gain/terms_gain_above_0.02,127
+plm/summary_plm_8M-rand.json,plm_mid_net_gain/mean,-0.0002598657386305466
+plm/summary_plm_8M-rand.json,plm_mid_net_gain/median,-0.00019299672897976627
+plm/summary_plm_8M-rand.json,plm_mid_net_gain/mean_ci[0],-0.0004449981046760459
+plm/summary_plm_8M-rand.json,plm_mid_net_gain/mean_ci[1],-8.229361751609806e-05
+plm/summary_plm_8M-rand.json,plm_mid_net_gain/terms_ci_above_zero,14
+plm/summary_plm_8M-rand.json,plm_mid_net_gain/terms,379
+plm/summary_plm_8M-rand.json,plm_mid_net_gain/terms_gain_above_0.02,0
+plm/summary_family_8M.csv,all regions|row0/regions,20718
+plm/summary_family_8M.csv,all regions|row0/terms,379
+plm/summary_family_8M.csv,all regions|row0/mean_gain,0.05544268287963305
+plm/summary_family_8M.csv,all regions|row0/ci_lo,0.04732903593640816
+plm/summary_family_8M.csv,all regions|row0/ci_hi,0.05903397827642578
+plm/summary_family_8M.csv,all regions|row0/median_auc_comp,0.5876313861371344
+plm/summary_family_8M.csv,all regions|row0/median_auc_plm,0.6318479923662966
+plm/summary_family_8M.csv,no family or at most 2 members|row1/regions,10106
+plm/summary_family_8M.csv,no family or at most 2 members|row1/terms,360
+plm/summary_family_8M.csv,no family or at most 2 members|row1/mean_gain,0.05367819049023187
+plm/summary_family_8M.csv,no family or at most 2 members|row1/ci_lo,0.04721641956726656
+plm/summary_family_8M.csv,no family or at most 2 members|row1/ci_hi,0.058867868904038244
+plm/summary_family_8M.csv,no family or at most 2 members|row1/median_auc_comp,0.5992291908262393
+plm/summary_family_8M.csv,no family or at most 2 members|row1/median_auc_plm,0.6406524464920679
+plm/summary_family_8M.csv,family of 3 to 20 members|row2/regions,5813
+plm/summary_family_8M.csv,family of 3 to 20 members|row2/terms,375
+plm/summary_family_8M.csv,family of 3 to 20 members|row2/mean_gain,0.04284929275828105
+plm/summary_family_8M.csv,family of 3 to 20 members|row2/ci_lo,
+plm/summary_family_8M.csv,family of 3 to 20 members|row2/ci_hi,
+plm/summary_family_8M.csv,family of 3 to 20 members|row2/median_auc_comp,0.5983250577061022
+plm/summary_family_8M.csv,family of 3 to 20 members|row2/median_auc_plm,0.6369305252139086
+plm/summary_family_8M.csv,family of more than 20 members|row3/regions,4799
+plm/summary_family_8M.csv,family of more than 20 members|row3/terms,368
+plm/summary_family_8M.csv,family of more than 20 members|row3/mean_gain,0.05979590841172573
+plm/summary_family_8M.csv,family of more than 20 members|row3/ci_lo,
+plm/summary_family_8M.csv,family of more than 20 members|row3/ci_hi,
+plm/summary_family_8M.csv,family of more than 20 members|row3/median_auc_comp,0.5679150077365868
+plm/summary_family_8M.csv,family of more than 20 members|row3/median_auc_plm,0.6287052867467995
+plm/summary_family_150M.csv,all regions|row0/regions,20718
+plm/summary_family_150M.csv,all regions|row0/terms,379
+plm/summary_family_150M.csv,all regions|row0/mean_gain,0.07222396847571674
+plm/summary_family_150M.csv,all regions|row0/ci_lo,0.06201081585612679
+plm/summary_family_150M.csv,all regions|row0/ci_hi,0.07597172965271103
+plm/summary_family_150M.csv,all regions|row0/median_auc_comp,0.5876313861371344
+plm/summary_family_150M.csv,all regions|row0/median_auc_plm,0.6519959324818124
+plm/summary_family_150M.csv,no family or at most 2 members|row1/regions,10106
+plm/summary_family_150M.csv,no family or at most 2 members|row1/terms,360
+plm/summary_family_150M.csv,no family or at most 2 members|row1/mean_gain,0.07111987102790507
+plm/summary_family_150M.csv,no family or at most 2 members|row1/ci_lo,0.06444652860375125
+plm/summary_family_150M.csv,no family or at most 2 members|row1/ci_hi,0.07704982476159644
+plm/summary_family_150M.csv,no family or at most 2 members|row1/median_auc_comp,0.5992291908262393
+plm/summary_family_150M.csv,no family or at most 2 members|row1/median_auc_plm,0.665344133166822
+plm/summary_family_150M.csv,family of 3 to 20 members|row2/regions,5813
+plm/summary_family_150M.csv,family of 3 to 20 members|row2/terms,375
+plm/summary_family_150M.csv,family of 3 to 20 members|row2/mean_gain,0.05714294814376564
+plm/summary_family_150M.csv,family of 3 to 20 members|row2/ci_lo,
+plm/summary_family_150M.csv,family of 3 to 20 members|row2/ci_hi,
+plm/summary_family_150M.csv,family of 3 to 20 members|row2/median_auc_comp,0.5983250577061022
+plm/summary_family_150M.csv,family of 3 to 20 members|row2/median_auc_plm,0.6556128311466078
+plm/summary_family_150M.csv,family of more than 20 members|row3/regions,4799
+plm/summary_family_150M.csv,family of more than 20 members|row3/terms,368
+plm/summary_family_150M.csv,family of more than 20 members|row3/mean_gain,0.07390241776736399
+plm/summary_family_150M.csv,family of more than 20 members|row3/ci_lo,
+plm/summary_family_150M.csv,family of more than 20 members|row3/ci_hi,
+plm/summary_family_150M.csv,family of more than 20 members|row3/median_auc_comp,0.5679150077365868
+plm/summary_family_150M.csv,family of more than 20 members|row3/median_auc_plm,0.6480589454264369
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/regions,315
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/attribution_auc_embedding,0.7116142330697478
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/attribution_auc_composition,0.660423317568469
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/top_residue_in_motif,0.473015873015873
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/chance_top_residue,0.11144980276864207
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/deletion_regions,306
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/mean_logit_change_motif,-1.3930399899405324
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/mean_logit_change_random,-0.04565891010809757
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/share_motif_drop_larger,0.9150326797385621
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/wilcoxon_p,1.6124665755724493e-45
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/shuffle_regions,304
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/mean_logit_change_motif_shuffle,-0.3961942287174911
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/mean_logit_change_random_shuffle,0.0006339839493824603
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/share_motif_shuffle_drop_larger,0.7105263157894737
+plm/summary_mech_attribution_8M.csv,nuclear localization signal|row0/shuffle_wilcoxon_p,6.151953460639403e-19
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/regions,43
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/attribution_auc_embedding,0.6170445207720391
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/attribution_auc_composition,0.5687212993564122
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/top_residue_in_motif,0.18604651162790697
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/chance_top_residue,0.09282212347708316
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/deletion_regions,42
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/mean_logit_change_motif,-0.3900176834665055
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/mean_logit_change_random,-0.05401178713958532
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/share_motif_drop_larger,0.7380952380952381
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/wilcoxon_p,1.940304628078593e-05
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/shuffle_regions,42
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/mean_logit_change_motif_shuffle,-0.11054896728869543
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/mean_logit_change_random_shuffle,0.05559033178582499
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/share_motif_shuffle_drop_larger,0.7142857142857143
+plm/summary_mech_attribution_8M.csv,nuclear export signal|row1/shuffle_wilcoxon_p,0.00018283626559423283
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/regions,65
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/attribution_auc_embedding,0.489854350485855
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/attribution_auc_composition,0.592350735923663
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/top_residue_in_motif,0.015384615384615385
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/chance_top_residue,0.04412135936438276
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/deletion_regions,65
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/mean_logit_change_motif,-0.18134851588044867
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/mean_logit_change_random,-0.025729436081999183
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/share_motif_drop_larger,0.6615384615384615
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/wilcoxon_p,0.0006389826285440156
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/shuffle_regions,65
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/mean_logit_change_motif_shuffle,-0.04836422356074099
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/mean_logit_change_random_shuffle,-0.01329721766903759
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/share_motif_shuffle_drop_larger,0.5384615384615384
+plm/summary_mech_attribution_8M.csv,pdz-binding|row2/shuffle_wilcoxon_p,0.07495003030893911
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/regions,40
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/attribution_auc_embedding,0.7804582403217836
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/attribution_auc_composition,0.5453061820472044
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/top_residue_in_motif,0.175
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/chance_top_residue,0.0961279072913713
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/deletion_regions,39
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/mean_logit_change_motif,-0.66506520612557
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/mean_logit_change_random,-0.021744234760523444
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/share_motif_drop_larger,0.8717948717948718
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/wilcoxon_p,2.3283064365386963e-09
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/shuffle_regions,39
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/mean_logit_change_motif_shuffle,-0.004057026035563537
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/mean_logit_change_random_shuffle,-0.019652901102478956
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/share_motif_shuffle_drop_larger,0.4358974358974359
+plm/summary_mech_attribution_8M.csv,sh3-binding|row3/shuffle_wilcoxon_p,0.5387090673102648
+disorder/summary_control.csv,all regions|row0/regions,20718
+disorder/summary_control.csv,all regions|row0/terms,379
+disorder/summary_control.csv,all regions|row0/comparison,plm minus comp
+disorder/summary_control.csv,all regions|row0/mean_gain,0.05124477957835276
+disorder/summary_control.csv,all regions|row0/ci_lo,0.0470467511180115
+disorder/summary_control.csv,all regions|row0/ci_hi,0.0541641762612751
+disorder/summary_control.csv,all regions|row0/median_auc_a,0.6516397384555757
+disorder/summary_control.csv,all regions|row0/median_auc_b,0.604535933073008
+disorder/summary_control.csv,all regions|row1/regions,20718
+disorder/summary_control.csv,all regions|row1/terms,379
+disorder/summary_control.csv,all regions|row1/comparison,plm minus scrambled control
+disorder/summary_control.csv,all regions|row1/mean_gain,0.04412168680595415
+disorder/summary_control.csv,all regions|row1/ci_lo,0.04029749679629698
+disorder/summary_control.csv,all regions|row1/ci_hi,0.046970667038777864
+disorder/summary_control.csv,all regions|row1/median_auc_a,0.6516397384555757
+disorder/summary_control.csv,all regions|row1/median_auc_b,0.6077568879301892
+disorder/summary_control.csv,all regions|row2/regions,20718
+disorder/summary_control.csv,all regions|row2/terms,379
+disorder/summary_control.csv,all regions|row2/comparison,comp+disorder minus comp
+disorder/summary_control.csv,all regions|row2/mean_gain,0.065699773631921
+disorder/summary_control.csv,all regions|row2/ci_lo,0.06006474069719923
+disorder/summary_control.csv,all regions|row2/ci_hi,0.07038383730630379
+disorder/summary_control.csv,all regions|row2/median_auc_a,0.6755852061903594
+disorder/summary_control.csv,all regions|row2/median_auc_b,0.604535933073008
+disorder/summary_control.csv,all regions|row3/regions,20718
+disorder/summary_control.csv,all regions|row3/terms,379
+disorder/summary_control.csv,all regions|row3/comparison,plm+disorder minus comp+disorder
+disorder/summary_control.csv,all regions|row3/mean_gain,0.02497326623303811
+disorder/summary_control.csv,all regions|row3/ci_lo,0.0204899675955023
+disorder/summary_control.csv,all regions|row3/ci_hi,0.02867107373667584
+disorder/summary_control.csv,all regions|row3/median_auc_a,0.6956240817860518
+disorder/summary_control.csv,all regions|row3/median_auc_b,0.6755852061903594
+disorder/summary_control.csv,all regions|row4/regions,20718
+disorder/summary_control.csv,all regions|row4/terms,379
+disorder/summary_control.csv,all regions|row4/comparison,plm+disorder minus its scrambled control
+disorder/summary_control.csv,all regions|row4/mean_gain,0.03077909538192074
+disorder/summary_control.csv,all regions|row4/ci_lo,0.02798257966748043
+disorder/summary_control.csv,all regions|row4/ci_hi,0.03381360161740048
+disorder/summary_control.csv,all regions|row4/median_auc_a,0.6956240817860518
+disorder/summary_control.csv,all regions|row4/median_auc_b,0.665776909142931
+disorder/summary_control.csv,confidently disordered|row5/regions,13842
+disorder/summary_control.csv,confidently disordered|row5/terms,379
+disorder/summary_control.csv,confidently disordered|row5/comparison,plm minus comp
+disorder/summary_control.csv,confidently disordered|row5/mean_gain,0.04472393801123982
+disorder/summary_control.csv,confidently disordered|row5/ci_lo,0.04039714260617906
+disorder/summary_control.csv,confidently disordered|row5/ci_hi,0.04847108474469131
+disorder/summary_control.csv,confidently disordered|row5/median_auc_a,0.6472435294026123
+disorder/summary_control.csv,confidently disordered|row5/median_auc_b,0.6021129711589557
+disorder/summary_control.csv,confidently disordered|row6/regions,13842
+disorder/summary_control.csv,confidently disordered|row6/terms,379
+disorder/summary_control.csv,confidently disordered|row6/comparison,plm minus scrambled control
+disorder/summary_control.csv,confidently disordered|row6/mean_gain,0.03835506340091167
+disorder/summary_control.csv,confidently disordered|row6/ci_lo,0.03412464870443856
+disorder/summary_control.csv,confidently disordered|row6/ci_hi,0.041274868226950236
+disorder/summary_control.csv,confidently disordered|row6/median_auc_a,0.6472435294026123
+disorder/summary_control.csv,confidently disordered|row6/median_auc_b,0.6075929739429758
+disorder/summary_control.csv,confidently disordered|row7/regions,13842
+disorder/summary_control.csv,confidently disordered|row7/terms,379
+disorder/summary_control.csv,confidently disordered|row7/comparison,comp+disorder minus comp
+disorder/summary_control.csv,confidently disordered|row7/mean_gain,0.06579730834288429
+disorder/summary_control.csv,confidently disordered|row7/ci_lo,0.060968104824116784
+disorder/summary_control.csv,confidently disordered|row7/ci_hi,0.07109779249558669
+disorder/summary_control.csv,confidently disordered|row7/median_auc_a,0.673209335572523
+disorder/summary_control.csv,confidently disordered|row7/median_auc_b,0.6021129711589557
+disorder/summary_control.csv,confidently disordered|row8/regions,13842
+disorder/summary_control.csv,confidently disordered|row8/terms,379
+disorder/summary_control.csv,confidently disordered|row8/comparison,plm+disorder minus comp+disorder
+disorder/summary_control.csv,confidently disordered|row8/mean_gain,0.020684945016862487
+disorder/summary_control.csv,confidently disordered|row8/ci_lo,0.016162268685663297
+disorder/summary_control.csv,confidently disordered|row8/ci_hi,0.024684778692309523
+disorder/summary_control.csv,confidently disordered|row8/median_auc_a,0.6917812876403622
+disorder/summary_control.csv,confidently disordered|row8/median_auc_b,0.673209335572523
+disorder/summary_control.csv,confidently disordered|row9/regions,13842
+disorder/summary_control.csv,confidently disordered|row9/terms,379
+disorder/summary_control.csv,confidently disordered|row9/comparison,plm+disorder minus its scrambled control
+disorder/summary_control.csv,confidently disordered|row9/mean_gain,0.02700237748272663
+disorder/summary_control.csv,confidently disordered|row9/ci_lo,0.02374902433518005
+disorder/summary_control.csv,confidently disordered|row9/ci_hi,0.029938883977115863
+disorder/summary_control.csv,confidently disordered|row9/median_auc_a,0.6917812876403622
+disorder/summary_control.csv,confidently disordered|row9/median_auc_b,0.6663095912394977
+disorder/summary_control.csv,other regions|row10/regions,6876
+disorder/summary_control.csv,other regions|row10/terms,379
+disorder/summary_control.csv,other regions|row10/comparison,plm minus comp
+disorder/summary_control.csv,other regions|row10/mean_gain,0.06331787676784499
+disorder/summary_control.csv,other regions|row10/ci_lo,0.05508966173958099
+disorder/summary_control.csv,other regions|row10/ci_hi,0.06797677217910002
+disorder/summary_control.csv,other regions|row10/median_auc_a,0.6643594501395115
+disorder/summary_control.csv,other regions|row10/median_auc_b,0.6103772869218725
+disorder/summary_control.csv,other regions|row11/regions,6876
+disorder/summary_control.csv,other regions|row11/terms,379
+disorder/summary_control.csv,other regions|row11/comparison,plm minus scrambled control
+disorder/summary_control.csv,other regions|row11/mean_gain,0.05501843623352287
+disorder/summary_control.csv,other regions|row11/ci_lo,0.04961382119176728
+disorder/summary_control.csv,other regions|row11/ci_hi,0.05937636769322234
+disorder/summary_control.csv,other regions|row11/median_auc_a,0.6643594501395115
+disorder/summary_control.csv,other regions|row11/median_auc_b,0.6131458654436787
+disorder/summary_control.csv,other regions|row12/regions,6876
+disorder/summary_control.csv,other regions|row12/terms,379
+disorder/summary_control.csv,other regions|row12/comparison,comp+disorder minus comp
+disorder/summary_control.csv,other regions|row12/mean_gain,0.06390671651611043
+disorder/summary_control.csv,other regions|row12/ci_lo,0.05775973508968663
+disorder/summary_control.csv,other regions|row12/ci_hi,0.07008516581733217
+disorder/summary_control.csv,other regions|row12/median_auc_a,0.6751628833891045
+disorder/summary_control.csv,other regions|row12/median_auc_b,0.6103772869218725
+disorder/summary_control.csv,other regions|row13/regions,6876
+disorder/summary_control.csv,other regions|row13/terms,379
+disorder/summary_control.csv,other regions|row13/comparison,plm+disorder minus comp+disorder
+disorder/summary_control.csv,other regions|row13/mean_gain,0.03424438858384894
+disorder/summary_control.csv,other regions|row13/ci_lo,0.027181307749083918
+disorder/summary_control.csv,other regions|row13/ci_hi,0.03867241432425962
+disorder/summary_control.csv,other regions|row13/median_auc_a,0.7038890033272468
+disorder/summary_control.csv,other regions|row13/median_auc_b,0.6751628833891045
+disorder/summary_control.csv,other regions|row14/regions,6876
+disorder/summary_control.csv,other regions|row14/terms,379
+disorder/summary_control.csv,other regions|row14/comparison,plm+disorder minus its scrambled control
+disorder/summary_control.csv,other regions|row14/mean_gain,0.038546238344755214
+disorder/summary_control.csv,other regions|row14/ci_lo,0.03261269836305483
+disorder/summary_control.csv,other regions|row14/ci_hi,0.04316654358262706
+disorder/summary_control.csv,other regions|row14/median_auc_a,0.7038890033272468
+disorder/summary_control.csv,other regions|row14/median_auc_b,0.6665534396252185
+disorder/summary_control.csv,mostly disordered proteins|row15/regions,1274
+disorder/summary_control.csv,mostly disordered proteins|row15/terms,118
+disorder/summary_control.csv,mostly disordered proteins|row15/comparison,plm minus comp
+disorder/summary_control.csv,mostly disordered proteins|row15/mean_gain,0.08677229979407311
+disorder/summary_control.csv,mostly disordered proteins|row15/ci_lo,0.07430485220835753
+disorder/summary_control.csv,mostly disordered proteins|row15/ci_hi,0.10468928410981747
+disorder/summary_control.csv,mostly disordered proteins|row15/median_auc_a,0.737606676313026
+disorder/summary_control.csv,mostly disordered proteins|row15/median_auc_b,0.6544732699827457
+disorder/summary_control.csv,mostly disordered proteins|row16/regions,1274
+disorder/summary_control.csv,mostly disordered proteins|row16/terms,118
+disorder/summary_control.csv,mostly disordered proteins|row16/comparison,plm minus scrambled control
+disorder/summary_control.csv,mostly disordered proteins|row16/mean_gain,0.050601251469270435
+disorder/summary_control.csv,mostly disordered proteins|row16/ci_lo,0.03954954242324063
+disorder/summary_control.csv,mostly disordered proteins|row16/ci_hi,0.06588480063566478
+disorder/summary_control.csv,mostly disordered proteins|row16/median_auc_a,0.737606676313026
+disorder/summary_control.csv,mostly disordered proteins|row16/median_auc_b,0.6868227527015913
+disorder/summary_control.csv,mostly disordered proteins|row17/regions,1274
+disorder/summary_control.csv,mostly disordered proteins|row17/terms,118
+disorder/summary_control.csv,mostly disordered proteins|row17/comparison,comp+disorder minus comp
+disorder/summary_control.csv,mostly disordered proteins|row17/mean_gain,0.02146642003074955
+disorder/summary_control.csv,mostly disordered proteins|row17/ci_lo,0.008914348252265216
+disorder/summary_control.csv,mostly disordered proteins|row17/ci_hi,0.038720180055506176
+disorder/summary_control.csv,mostly disordered proteins|row17/median_auc_a,0.6830416151265648
+disorder/summary_control.csv,mostly disordered proteins|row17/median_auc_b,0.6544732699827457
+disorder/summary_control.csv,mostly disordered proteins|row18/regions,1274
+disorder/summary_control.csv,mostly disordered proteins|row18/terms,118
+disorder/summary_control.csv,mostly disordered proteins|row18/comparison,plm+disorder minus comp+disorder
+disorder/summary_control.csv,mostly disordered proteins|row18/mean_gain,0.07539325644480474
+disorder/summary_control.csv,mostly disordered proteins|row18/ci_lo,0.06396604877053175
+disorder/summary_control.csv,mostly disordered proteins|row18/ci_hi,0.09165591070101484
+disorder/summary_control.csv,mostly disordered proteins|row18/median_auc_a,0.7369011862783481
+disorder/summary_control.csv,mostly disordered proteins|row18/median_auc_b,0.6830416151265648
+disorder/summary_control.csv,mostly disordered proteins|row19/regions,1274
+disorder/summary_control.csv,mostly disordered proteins|row19/terms,118
+disorder/summary_control.csv,mostly disordered proteins|row19/comparison,plm+disorder minus its scrambled control
+disorder/summary_control.csv,mostly disordered proteins|row19/mean_gain,0.048970703720451064
+disorder/summary_control.csv,mostly disordered proteins|row19/ci_lo,0.03909859662775306
+disorder/summary_control.csv,mostly disordered proteins|row19/ci_hi,0.06365289290855247
+disorder/summary_control.csv,mostly disordered proteins|row19/median_auc_a,0.7369011862783481
+disorder/summary_control.csv,mostly disordered proteins|row19/median_auc_b,0.6983660737950756
+disorder/summary_control.csv,other proteins|row20/regions,19444
+disorder/summary_control.csv,other proteins|row20/terms,379
+disorder/summary_control.csv,other proteins|row20/comparison,plm minus comp
+disorder/summary_control.csv,other proteins|row20/mean_gain,0.05045289973451857
+disorder/summary_control.csv,other proteins|row20/ci_lo,0.0461366879223566
+disorder/summary_control.csv,other proteins|row20/ci_hi,0.05348986012108265
+disorder/summary_control.csv,other proteins|row20/median_auc_a,0.6452735936313633
+disorder/summary_control.csv,other proteins|row20/median_auc_b,0.5999778526828428
+disorder/summary_control.csv,other proteins|row21/regions,19444
+disorder/summary_control.csv,other proteins|row21/terms,379
+disorder/summary_control.csv,other proteins|row21/comparison,plm minus scrambled control
+disorder/summary_control.csv,other proteins|row21/mean_gain,0.04345279430380027
+disorder/summary_control.csv,other proteins|row21/ci_lo,0.039466084027587826
+disorder/summary_control.csv,other proteins|row21/ci_hi,0.04629076448026688
+disorder/summary_control.csv,other proteins|row21/median_auc_a,0.6452735936313633
+disorder/summary_control.csv,other proteins|row21/median_auc_b,0.6014753175074575
+disorder/summary_control.csv,other proteins|row22/regions,19444
+disorder/summary_control.csv,other proteins|row22/terms,379
+disorder/summary_control.csv,other proteins|row22/comparison,comp+disorder minus comp
+disorder/summary_control.csv,other proteins|row22/mean_gain,0.06260338719390107
+disorder/summary_control.csv,other proteins|row22/ci_lo,0.0569395421259333
+disorder/summary_control.csv,other proteins|row22/ci_hi,0.06735221500425917
+disorder/summary_control.csv,other proteins|row22/median_auc_a,0.664933134773251
+disorder/summary_control.csv,other proteins|row22/median_auc_b,0.5999778526828428
+disorder/summary_control.csv,other proteins|row23/regions,19444
+disorder/summary_control.csv,other proteins|row23/terms,379
+disorder/summary_control.csv,other proteins|row23/comparison,plm+disorder minus comp+disorder
+disorder/summary_control.csv,other proteins|row23/mean_gain,0.0250078367819507
+disorder/summary_control.csv,other proteins|row23/ci_lo,0.020207625991497037
+disorder/summary_control.csv,other proteins|row23/ci_hi,0.028789748613839025
+disorder/summary_control.csv,other proteins|row23/median_auc_a,0.6882796560734898
+disorder/summary_control.csv,other proteins|row23/median_auc_b,0.664933134773251
+disorder/summary_control.csv,other proteins|row24/regions,19444
+disorder/summary_control.csv,other proteins|row24/terms,379
+disorder/summary_control.csv,other proteins|row24/comparison,plm+disorder minus its scrambled control
+disorder/summary_control.csv,other proteins|row24/mean_gain,0.030958154623115686
+disorder/summary_control.csv,other proteins|row24/ci_lo,0.027985553246944104
+disorder/summary_control.csv,other proteins|row24/ci_hi,0.03387209133751174
+disorder/summary_control.csv,other proteins|row24/median_auc_a,0.6882796560734898
+disorder/summary_control.csv,other proteins|row24/median_auc_b,0.6593476030789911
+disorder/summary_control_150M.csv,all regions|row0/regions,20718
+disorder/summary_control_150M.csv,all regions|row0/terms,379
+disorder/summary_control_150M.csv,all regions|row0/comparison,plm minus comp
+disorder/summary_control_150M.csv,all regions|row0/mean_gain,0.06609995330687424
+disorder/summary_control_150M.csv,all regions|row0/ci_lo,0.06126129185653409
+disorder/summary_control_150M.csv,all regions|row0/ci_hi,0.07004483016194009
+disorder/summary_control_150M.csv,all regions|row0/median_auc_a,0.6667208737144301
+disorder/summary_control_150M.csv,all regions|row0/median_auc_b,0.604535933073008
+disorder/summary_control_150M.csv,all regions|row1/regions,20718
+disorder/summary_control_150M.csv,all regions|row1/terms,379
+disorder/summary_control_150M.csv,all regions|row1/comparison,plm minus scrambled control
+disorder/summary_control_150M.csv,all regions|row1/mean_gain,0.0655707701338203
+disorder/summary_control_150M.csv,all regions|row1/ci_lo,0.06139756925575034
+disorder/summary_control_150M.csv,all regions|row1/ci_hi,0.06944568584200923
+disorder/summary_control_150M.csv,all regions|row1/median_auc_a,0.6667208737144301
+disorder/summary_control_150M.csv,all regions|row1/median_auc_b,0.5998326362702582
+disorder/summary_control_150M.csv,all regions|row2/regions,20718
+disorder/summary_control_150M.csv,all regions|row2/terms,379
+disorder/summary_control_150M.csv,all regions|row2/comparison,comp+disorder minus comp
+disorder/summary_control_150M.csv,all regions|row2/mean_gain,0.065699773631921
+disorder/summary_control_150M.csv,all regions|row2/ci_lo,0.06006474069719923
+disorder/summary_control_150M.csv,all regions|row2/ci_hi,0.07038383730630379
+disorder/summary_control_150M.csv,all regions|row2/median_auc_a,0.6755852061903594
+disorder/summary_control_150M.csv,all regions|row2/median_auc_b,0.604535933073008
+disorder/summary_control_150M.csv,all regions|row3/regions,20718
+disorder/summary_control_150M.csv,all regions|row3/terms,379
+disorder/summary_control_150M.csv,all regions|row3/comparison,plm+disorder minus comp+disorder
+disorder/summary_control_150M.csv,all regions|row3/mean_gain,0.03281127152260865
+disorder/summary_control_150M.csv,all regions|row3/ci_lo,0.027542165368027876
+disorder/summary_control_150M.csv,all regions|row3/ci_hi,0.037553378883819474
+disorder/summary_control_150M.csv,all regions|row3/median_auc_a,0.7014602375051372
+disorder/summary_control_150M.csv,all regions|row3/median_auc_b,0.6755852061903594
+disorder/summary_control_150M.csv,all regions|row4/regions,20718
+disorder/summary_control_150M.csv,all regions|row4/terms,379
+disorder/summary_control_150M.csv,all regions|row4/comparison,plm+disorder minus its scrambled control
+disorder/summary_control_150M.csv,all regions|row4/mean_gain,0.047287300613600806
+disorder/summary_control_150M.csv,all regions|row4/ci_lo,0.04348895980611471
+disorder/summary_control_150M.csv,all regions|row4/ci_hi,0.051020362726253966
+disorder/summary_control_150M.csv,all regions|row4/median_auc_a,0.7014602375051372
+disorder/summary_control_150M.csv,all regions|row4/median_auc_b,0.6528869079986923
+disorder/summary_control_150M.csv,confidently disordered|row5/regions,13842
+disorder/summary_control_150M.csv,confidently disordered|row5/terms,379
+disorder/summary_control_150M.csv,confidently disordered|row5/comparison,plm minus comp
+disorder/summary_control_150M.csv,confidently disordered|row5/mean_gain,0.05844968778627735
+disorder/summary_control_150M.csv,confidently disordered|row5/ci_lo,0.0532221282826989
+disorder/summary_control_150M.csv,confidently disordered|row5/ci_hi,0.06339976325408715
+disorder/summary_control_150M.csv,confidently disordered|row5/median_auc_a,0.6599560588038295
+disorder/summary_control_150M.csv,confidently disordered|row5/median_auc_b,0.6021129711589557
+disorder/summary_control_150M.csv,confidently disordered|row6/regions,13842
+disorder/summary_control_150M.csv,confidently disordered|row6/terms,379
+disorder/summary_control_150M.csv,confidently disordered|row6/comparison,plm minus scrambled control
+disorder/summary_control_150M.csv,confidently disordered|row6/mean_gain,0.05884425315138893
+disorder/summary_control_150M.csv,confidently disordered|row6/ci_lo,0.0545729798261539
+disorder/summary_control_150M.csv,confidently disordered|row6/ci_hi,0.06317637061170815
+disorder/summary_control_150M.csv,confidently disordered|row6/median_auc_a,0.6599560588038295
+disorder/summary_control_150M.csv,confidently disordered|row6/median_auc_b,0.6018224129146267
+disorder/summary_control_150M.csv,confidently disordered|row7/regions,13842
+disorder/summary_control_150M.csv,confidently disordered|row7/terms,379
+disorder/summary_control_150M.csv,confidently disordered|row7/comparison,comp+disorder minus comp
+disorder/summary_control_150M.csv,confidently disordered|row7/mean_gain,0.06579730834288429
+disorder/summary_control_150M.csv,confidently disordered|row7/ci_lo,0.060968104824116784
+disorder/summary_control_150M.csv,confidently disordered|row7/ci_hi,0.07109779249558669
+disorder/summary_control_150M.csv,confidently disordered|row7/median_auc_a,0.673209335572523
+disorder/summary_control_150M.csv,confidently disordered|row7/median_auc_b,0.6021129711589557
+disorder/summary_control_150M.csv,confidently disordered|row8/regions,13842
+disorder/summary_control_150M.csv,confidently disordered|row8/terms,379
+disorder/summary_control_150M.csv,confidently disordered|row8/comparison,plm+disorder minus comp+disorder
+disorder/summary_control_150M.csv,confidently disordered|row8/mean_gain,0.027021598074260234
+disorder/summary_control_150M.csv,confidently disordered|row8/ci_lo,0.02179975379002301
+disorder/summary_control_150M.csv,confidently disordered|row8/ci_hi,0.0314816444186699
+disorder/summary_control_150M.csv,confidently disordered|row8/median_auc_a,0.6959713934611957
+disorder/summary_control_150M.csv,confidently disordered|row8/median_auc_b,0.673209335572523
+disorder/summary_control_150M.csv,confidently disordered|row9/regions,13842
+disorder/summary_control_150M.csv,confidently disordered|row9/terms,379
+disorder/summary_control_150M.csv,confidently disordered|row9/comparison,plm+disorder minus its scrambled control
+disorder/summary_control_150M.csv,confidently disordered|row9/mean_gain,0.042349132913708835
+disorder/summary_control_150M.csv,confidently disordered|row9/ci_lo,0.03828729209511445
+disorder/summary_control_150M.csv,confidently disordered|row9/ci_hi,0.04607560203367232
+disorder/summary_control_150M.csv,confidently disordered|row9/median_auc_a,0.6959713934611957
+disorder/summary_control_150M.csv,confidently disordered|row9/median_auc_b,0.6564351521084397
+disorder/summary_control_150M.csv,other regions|row10/regions,6876
+disorder/summary_control_150M.csv,other regions|row10/terms,379
+disorder/summary_control_150M.csv,other regions|row10/comparison,plm minus comp
+disorder/summary_control_150M.csv,other regions|row10/mean_gain,0.08040635987024826
+disorder/summary_control_150M.csv,other regions|row10/ci_lo,0.07203711112431871
+disorder/summary_control_150M.csv,other regions|row10/ci_hi,0.08598065297872969
+disorder/summary_control_150M.csv,other regions|row10/median_auc_a,0.6846554071576764
+disorder/summary_control_150M.csv,other regions|row10/median_auc_b,0.6103772869218725
+disorder/summary_control_150M.csv,other regions|row11/regions,6876
+disorder/summary_control_150M.csv,other regions|row11/terms,379
+disorder/summary_control_150M.csv,other regions|row11/comparison,plm minus scrambled control
+disorder/summary_control_150M.csv,other regions|row11/mean_gain,0.07760305829855056
+disorder/summary_control_150M.csv,other regions|row11/ci_lo,0.07164305597112439
+disorder/summary_control_150M.csv,other regions|row11/ci_hi,0.08344485950009797
+disorder/summary_control_150M.csv,other regions|row11/median_auc_a,0.6846554071576764
+disorder/summary_control_150M.csv,other regions|row11/median_auc_b,0.6047973771234441
+disorder/summary_control_150M.csv,other regions|row12/regions,6876
+disorder/summary_control_150M.csv,other regions|row12/terms,379
+disorder/summary_control_150M.csv,other regions|row12/comparison,comp+disorder minus comp
+disorder/summary_control_150M.csv,other regions|row12/mean_gain,0.06390671651611043
+disorder/summary_control_150M.csv,other regions|row12/ci_lo,0.05775973508968663
+disorder/summary_control_150M.csv,other regions|row12/ci_hi,0.07008516581733217
+disorder/summary_control_150M.csv,other regions|row12/median_auc_a,0.6751628833891045
+disorder/summary_control_150M.csv,other regions|row12/median_auc_b,0.6103772869218725
+disorder/summary_control_150M.csv,other regions|row13/regions,6876
+disorder/summary_control_150M.csv,other regions|row13/terms,379
+disorder/summary_control_150M.csv,other regions|row13/comparison,plm+disorder minus comp+disorder
+disorder/summary_control_150M.csv,other regions|row13/mean_gain,0.04515004413217087
+disorder/summary_control_150M.csv,other regions|row13/ci_lo,0.03868378421634411
+disorder/summary_control_150M.csv,other regions|row13/ci_hi,0.05088254996965779
+disorder/summary_control_150M.csv,other regions|row13/median_auc_a,0.7156347903511658
+disorder/summary_control_150M.csv,other regions|row13/median_auc_b,0.6751628833891045
+disorder/summary_control_150M.csv,other regions|row14/regions,6876
+disorder/summary_control_150M.csv,other regions|row14/terms,379
+disorder/summary_control_150M.csv,other regions|row14/comparison,plm+disorder minus its scrambled control
+disorder/summary_control_150M.csv,other regions|row14/mean_gain,0.05688502928527171
+disorder/summary_control_150M.csv,other regions|row14/ci_lo,0.051753717099822384
+disorder/summary_control_150M.csv,other regions|row14/ci_hi,0.06205728183863975
+disorder/summary_control_150M.csv,other regions|row14/median_auc_a,0.7156347903511658
+disorder/summary_control_150M.csv,other regions|row14/median_auc_b,0.6560060019179516
+disorder/summary_control_150M.csv,mostly disordered proteins|row15/regions,1274
+disorder/summary_control_150M.csv,mostly disordered proteins|row15/terms,118
+disorder/summary_control_150M.csv,mostly disordered proteins|row15/comparison,plm minus comp
+disorder/summary_control_150M.csv,mostly disordered proteins|row15/mean_gain,0.11163408362310004
+disorder/summary_control_150M.csv,mostly disordered proteins|row15/ci_lo,0.10112944926757082
+disorder/summary_control_150M.csv,mostly disordered proteins|row15/ci_hi,0.12983285044477608
+disorder/summary_control_150M.csv,mostly disordered proteins|row15/median_auc_a,0.7570524173563686
+disorder/summary_control_150M.csv,mostly disordered proteins|row15/median_auc_b,0.6544732699827457
+disorder/summary_control_150M.csv,mostly disordered proteins|row16/regions,1274
+disorder/summary_control_150M.csv,mostly disordered proteins|row16/terms,118
+disorder/summary_control_150M.csv,mostly disordered proteins|row16/comparison,plm minus scrambled control
+disorder/summary_control_150M.csv,mostly disordered proteins|row16/mean_gain,0.08195699235818099
+disorder/summary_control_150M.csv,mostly disordered proteins|row16/ci_lo,0.07142461782790478
+disorder/summary_control_150M.csv,mostly disordered proteins|row16/ci_hi,0.09690611994330106
+disorder/summary_control_150M.csv,mostly disordered proteins|row16/median_auc_a,0.7570524173563686
+disorder/summary_control_150M.csv,mostly disordered proteins|row16/median_auc_b,0.6682971255204181
+disorder/summary_control_150M.csv,mostly disordered proteins|row17/regions,1274
+disorder/summary_control_150M.csv,mostly disordered proteins|row17/terms,118
+disorder/summary_control_150M.csv,mostly disordered proteins|row17/comparison,comp+disorder minus comp
+disorder/summary_control_150M.csv,mostly disordered proteins|row17/mean_gain,0.02146642003074955
+disorder/summary_control_150M.csv,mostly disordered proteins|row17/ci_lo,0.008914348252265216
+disorder/summary_control_150M.csv,mostly disordered proteins|row17/ci_hi,0.038720180055506176
+disorder/summary_control_150M.csv,mostly disordered proteins|row17/median_auc_a,0.6830416151265648
+disorder/summary_control_150M.csv,mostly disordered proteins|row17/median_auc_b,0.6544732699827457
+disorder/summary_control_150M.csv,mostly disordered proteins|row18/regions,1274
+disorder/summary_control_150M.csv,mostly disordered proteins|row18/terms,118
+disorder/summary_control_150M.csv,mostly disordered proteins|row18/comparison,plm+disorder minus comp+disorder
+disorder/summary_control_150M.csv,mostly disordered proteins|row18/mean_gain,0.09832099617029574
+disorder/summary_control_150M.csv,mostly disordered proteins|row18/ci_lo,0.0876249306479133
+disorder/summary_control_150M.csv,mostly disordered proteins|row18/ci_hi,0.11365079267954033
+disorder/summary_control_150M.csv,mostly disordered proteins|row18/median_auc_a,0.7694526251992877
+disorder/summary_control_150M.csv,mostly disordered proteins|row18/median_auc_b,0.6830416151265648
+disorder/summary_control_150M.csv,mostly disordered proteins|row19/regions,1274
+disorder/summary_control_150M.csv,mostly disordered proteins|row19/terms,118
+disorder/summary_control_150M.csv,mostly disordered proteins|row19/comparison,plm+disorder minus its scrambled control
+disorder/summary_control_150M.csv,mostly disordered proteins|row19/mean_gain,0.08075043054495912
+disorder/summary_control_150M.csv,mostly disordered proteins|row19/ci_lo,0.070148201833789
+disorder/summary_control_150M.csv,mostly disordered proteins|row19/ci_hi,0.09528615416540791
+disorder/summary_control_150M.csv,mostly disordered proteins|row19/median_auc_a,0.7694526251992877
+disorder/summary_control_150M.csv,mostly disordered proteins|row19/median_auc_b,0.6847290504030472
+disorder/summary_control_150M.csv,other proteins|row20/regions,19444
+disorder/summary_control_150M.csv,other proteins|row20/terms,379
+disorder/summary_control_150M.csv,other proteins|row20/comparison,plm minus comp
+disorder/summary_control_150M.csv,other proteins|row20/mean_gain,0.06487710172585544
+disorder/summary_control_150M.csv,other proteins|row20/ci_lo,0.05980385983481636
+disorder/summary_control_150M.csv,other proteins|row20/ci_hi,0.06905932606028808
+disorder/summary_control_150M.csv,other proteins|row20/median_auc_a,0.6599171200411966
+disorder/summary_control_150M.csv,other proteins|row20/median_auc_b,0.5999778526828428
+disorder/summary_control_150M.csv,other proteins|row21/regions,19444
+disorder/summary_control_150M.csv,other proteins|row21/terms,379
+disorder/summary_control_150M.csv,other proteins|row21/comparison,plm minus scrambled control
+disorder/summary_control_150M.csv,other proteins|row21/mean_gain,0.06447212142228644
+disorder/summary_control_150M.csv,other proteins|row21/ci_lo,0.059961744045273144
+disorder/summary_control_150M.csv,other proteins|row21/ci_hi,0.06848409408305864
+disorder/summary_control_150M.csv,other proteins|row21/median_auc_a,0.6599171200411966
+disorder/summary_control_150M.csv,other proteins|row21/median_auc_b,0.5964919868393123
+disorder/summary_control_150M.csv,other proteins|row22/regions,19444
+disorder/summary_control_150M.csv,other proteins|row22/terms,379
+disorder/summary_control_150M.csv,other proteins|row22/comparison,comp+disorder minus comp
+disorder/summary_control_150M.csv,other proteins|row22/mean_gain,0.06260338719390107
+disorder/summary_control_150M.csv,other proteins|row22/ci_lo,0.0569395421259333
+disorder/summary_control_150M.csv,other proteins|row22/ci_hi,0.06735221500425917
+disorder/summary_control_150M.csv,other proteins|row22/median_auc_a,0.664933134773251
+disorder/summary_control_150M.csv,other proteins|row22/median_auc_b,0.5999778526828428
+disorder/summary_control_150M.csv,other proteins|row23/regions,19444
+disorder/summary_control_150M.csv,other proteins|row23/terms,379
+disorder/summary_control_150M.csv,other proteins|row23/comparison,plm+disorder minus comp+disorder
+disorder/summary_control_150M.csv,other proteins|row23/mean_gain,0.0326204336394969
+disorder/summary_control_150M.csv,other proteins|row23/ci_lo,0.027180263695913177
+disorder/summary_control_150M.csv,other proteins|row23/ci_hi,0.037025019342531724
+disorder/summary_control_150M.csv,other proteins|row23/median_auc_a,0.6909855812069151
+disorder/summary_control_150M.csv,other proteins|row23/median_auc_b,0.664933134773251
+disorder/summary_control_150M.csv,other proteins|row24/regions,19444
+disorder/summary_control_150M.csv,other proteins|row24/terms,379
+disorder/summary_control_150M.csv,other proteins|row24/comparison,plm+disorder minus its scrambled control
+disorder/summary_control_150M.csv,other proteins|row24/mean_gain,0.04720647794043736
+disorder/summary_control_150M.csv,other proteins|row24/ci_lo,0.04298887633249967
+disorder/summary_control_150M.csv,other proteins|row24/ci_hi,0.05077793340289088
+disorder/summary_control_150M.csv,other proteins|row24/median_auc_a,0.6909855812069151
+disorder/summary_control_150M.csv,other proteins|row24/median_auc_b,0.642482746395175
+idr_labels/summary_idr_labels_8M.csv,all regions|row0/regions,20718
+idr_labels/summary_idr_labels_8M.csv,all regions|row0/labels,9
+idr_labels/summary_idr_labels_8M.csv,all regions|row0/comparison,plm minus comp
+idr_labels/summary_idr_labels_8M.csv,all regions|row0/mean_gain,0.022439569612554444
+idr_labels/summary_idr_labels_8M.csv,all regions|row0/ci_lo,0.010887998979243542
+idr_labels/summary_idr_labels_8M.csv,all regions|row0/ci_hi,0.03263370875381568
+idr_labels/summary_idr_labels_8M.csv,all regions|row0/median_auc_comp,0.7976198644582548
+idr_labels/summary_idr_labels_8M.csv,all regions|row0/median_auc_plm,0.8295616113744075
+idr_labels/summary_idr_labels_8M.csv,all regions|row1/regions,20718
+idr_labels/summary_idr_labels_8M.csv,all regions|row1/labels,9
+idr_labels/summary_idr_labels_8M.csv,all regions|row1/comparison,plm minus scrambled control
+idr_labels/summary_idr_labels_8M.csv,all regions|row1/mean_gain,0.03442282016489703
+idr_labels/summary_idr_labels_8M.csv,all regions|row1/ci_lo,0.02066005978234927
+idr_labels/summary_idr_labels_8M.csv,all regions|row1/ci_hi,0.04445541236053351
+idr_labels/summary_idr_labels_8M.csv,all regions|row1/median_auc_comp,0.7976198644582548
+idr_labels/summary_idr_labels_8M.csv,all regions|row1/median_auc_plm,0.8295616113744075
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row2/regions,17299
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row2/labels,9
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row2/comparison,plm minus comp
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row2/mean_gain,0.019426937836826683
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row2/ci_lo,0.008182229757569428
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row2/ci_hi,0.029618622387969144
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row2/median_auc_comp,0.8020174103005429
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row2/median_auc_plm,0.8285446585237048
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row3/regions,17299
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row3/labels,9
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row3/comparison,plm minus scrambled control
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row3/mean_gain,0.030293931350855157
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row3/ci_lo,0.015408065987179222
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row3/ci_hi,0.04091828419450463
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row3/median_auc_comp,0.8020174103005429
+idr_labels/summary_idr_labels_8M.csv,no folded marker|row3/median_auc_plm,0.8285446585237048
+idr_labels/summary_idr_labels_8M.csv,folded marker|row4/regions,3419
+idr_labels/summary_idr_labels_8M.csv,folded marker|row4/labels,6
+idr_labels/summary_idr_labels_8M.csv,folded marker|row4/comparison,plm minus comp
+idr_labels/summary_idr_labels_8M.csv,folded marker|row4/mean_gain,0.04539515253772436
+idr_labels/summary_idr_labels_8M.csv,folded marker|row4/ci_lo,0.029251818161936633
+idr_labels/summary_idr_labels_8M.csv,folded marker|row4/ci_hi,0.05907966788880372
+idr_labels/summary_idr_labels_8M.csv,folded marker|row4/median_auc_comp,0.7737277342534684
+idr_labels/summary_idr_labels_8M.csv,folded marker|row4/median_auc_plm,0.8445684271982914
+idr_labels/summary_idr_labels_8M.csv,folded marker|row5/regions,3419
+idr_labels/summary_idr_labels_8M.csv,folded marker|row5/labels,6
+idr_labels/summary_idr_labels_8M.csv,folded marker|row5/comparison,plm minus scrambled control
+idr_labels/summary_idr_labels_8M.csv,folded marker|row5/mean_gain,0.05228971213632603
+idr_labels/summary_idr_labels_8M.csv,folded marker|row5/ci_lo,0.037462640803742
+idr_labels/summary_idr_labels_8M.csv,folded marker|row5/ci_hi,0.06598563885495673
+idr_labels/summary_idr_labels_8M.csv,folded marker|row5/median_auc_comp,0.7737277342534684
+idr_labels/summary_idr_labels_8M.csv,folded marker|row5/median_auc_plm,0.8445684271982914
+idr_labels/per_label_8M.csv,motif: nuclear export signal|row0/regions,43
+idr_labels/per_label_8M.csv,motif: nuclear export signal|row0/auc_comp,0.7976198644582548
+idr_labels/per_label_8M.csv,motif: nuclear export signal|row0/auc_plm,0.7696105283878406
+idr_labels/per_label_8M.csv,motif: nuclear export signal|row0/auc_plm_scr,0.7590573943364922
+idr_labels/per_label_8M.csv,motif: nuclear export signal|row0/gain,-0.028009336070414226
+idr_labels/per_label_8M.csv,motif: nuclear export signal|row0/gain_vs_scr,0.01055313405134839
+idr_labels/per_label_8M.csv,motif: nuclear localization signal|row1/regions,315
+idr_labels/per_label_8M.csv,motif: nuclear localization signal|row1/auc_comp,0.8074730684640992
+idr_labels/per_label_8M.csv,motif: nuclear localization signal|row1/auc_plm,0.863266139666669
+idr_labels/per_label_8M.csv,motif: nuclear localization signal|row1/auc_plm_scr,0.7818372492685094
+idr_labels/per_label_8M.csv,motif: nuclear localization signal|row1/gain,0.05579307120256982
+idr_labels/per_label_8M.csv,motif: nuclear localization signal|row1/gain_vs_scr,0.08142889039815959
+idr_labels/per_label_8M.csv,motif: pdz-binding|row2/regions,65
+idr_labels/per_label_8M.csv,motif: pdz-binding|row2/auc_comp,0.7212213535750068
+idr_labels/per_label_8M.csv,motif: pdz-binding|row2/auc_plm,0.8149108529585942
+idr_labels/per_label_8M.csv,motif: pdz-binding|row2/auc_plm_scr,0.7168911947975523
+idr_labels/per_label_8M.csv,motif: pdz-binding|row2/gain,0.0936894993835874
+idr_labels/per_label_8M.csv,motif: pdz-binding|row2/gain_vs_scr,0.09801965816104197
+idr_labels/per_label_8M.csv,motif: sh3-binding|row3/regions,40
+idr_labels/per_label_8M.csv,motif: sh3-binding|row3/auc_comp,0.8843601895734597
+idr_labels/per_label_8M.csv,motif: sh3-binding|row3/auc_plm,0.8295616113744075
+idr_labels/per_label_8M.csv,motif: sh3-binding|row3/auc_plm_scr,0.8563473256601218
+idr_labels/per_label_8M.csv,motif: sh3-binding|row3/gain,-0.054798578199052206
+idr_labels/per_label_8M.csv,motif: sh3-binding|row3/gain_vs_scr,-0.0267857142857143
+idr_labels/per_label_8M.csv,ptm: acetyl-lysine|row4/regions,1019
+idr_labels/per_label_8M.csv,ptm: acetyl-lysine|row4/auc_comp,0.7571838903665026
+idr_labels/per_label_8M.csv,ptm: acetyl-lysine|row4/auc_plm,0.83680057086831
+idr_labels/per_label_8M.csv,ptm: acetyl-lysine|row4/auc_plm_scr,0.7568435374366552
+idr_labels/per_label_8M.csv,ptm: acetyl-lysine|row4/gain,0.07961668050180737
+idr_labels/per_label_8M.csv,ptm: acetyl-lysine|row4/gain_vs_scr,0.07995703343165472
+idr_labels/per_label_8M.csv,ptm: at least 3 phosphosites|row5/regions,2627
+idr_labels/per_label_8M.csv,ptm: at least 3 phosphosites|row5/auc_comp,0.8245055866003486
+idr_labels/per_label_8M.csv,ptm: at least 3 phosphosites|row5/auc_plm,0.8507121832594541
+idr_labels/per_label_8M.csv,ptm: at least 3 phosphosites|row5/auc_plm_scr,0.8303907978479647
+idr_labels/per_label_8M.csv,ptm: at least 3 phosphosites|row5/gain,0.02620659665910552
+idr_labels/per_label_8M.csv,ptm: at least 3 phosphosites|row5/gain_vs_scr,0.020321385411489423
+idr_labels/per_label_8M.csv,ptm: methyl-arginine|row6/regions,403
+idr_labels/per_label_8M.csv,ptm: methyl-arginine|row6/auc_comp,0.8790867655761704
+idr_labels/per_label_8M.csv,ptm: methyl-arginine|row6/auc_plm,0.8897493509483696
+idr_labels/per_label_8M.csv,ptm: methyl-arginine|row6/auc_plm_scr,0.8805573996160961
+idr_labels/per_label_8M.csv,ptm: methyl-arginine|row6/gain,0.010662585372199218
+idr_labels/per_label_8M.csv,ptm: methyl-arginine|row6/gain_vs_scr,0.009191951332273463
+idr_labels/per_label_8M.csv,ptm: ubiquitin or SUMO cross-link|row7/regions,1204
+idr_labels/per_label_8M.csv,ptm: ubiquitin or SUMO cross-link|row7/auc_comp,0.7693338490774321
+idr_labels/per_label_8M.csv,ptm: ubiquitin or SUMO cross-link|row7/auc_plm,0.8035933908256343
+idr_labels/per_label_8M.csv,ptm: ubiquitin or SUMO cross-link|row7/auc_plm_scr,0.771760720729678
+idr_labels/per_label_8M.csv,ptm: ubiquitin or SUMO cross-link|row7/gain,0.03425954174820223
+idr_labels/per_label_8M.csv,ptm: ubiquitin or SUMO cross-link|row7/gain_vs_scr,0.03183267009595625
+idr_labels/per_label_8M.csv,region: interaction or required-for|row8/regions,1061
+idr_labels/per_label_8M.csv,region: interaction or required-for|row8/auc_comp,0.669732807373122
+idr_labels/per_label_8M.csv,region: interaction or required-for|row8/auc_plm,0.6542688732881069
+idr_labels/per_label_8M.csv,region: interaction or required-for|row8/auc_plm_scr,0.6489825004002431
+idr_labels/per_label_8M.csv,region: interaction or required-for|row8/gain,-0.015463934085015119
+idr_labels/per_label_8M.csv,region: interaction or required-for|row8/gain_vs_scr,0.005286372887863822

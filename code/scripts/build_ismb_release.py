@@ -1,0 +1,188 @@
+"""
+Assemble the public release of the ISMB 2027 paper on protein language models and disordered regions in a local folder (nothing is uploaded).
+
+Writes <project_root>/release/idr-language-model-probes/:
+  README.md          what each file is, how the numbers of the paper map to tables, how to rerun
+  tables/            the result tables behind every number, figure and table of the paper
+  results/           inputs in the layout the scripts expect (regions, Gene Ontology labels, protein clusters, disorder summaries)
+  external/          the two UniProt annotation files used (CC BY 4.0) with their source notes
+  code/              the scripts as used, a config with relative paths, and the GPU embedding job
+
+Embeddings are not shipped (they are rebuilt by code/gaivi/embed.py). Personal paths and names are removed from the copies.
+
+    python scripts/build_ismb_release.py
+"""
+from __future__ import annotations
+
+import os
+import re
+import shutil
+
+import numpy as np
+import pandas as pd
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = yaml.safe_load(open(os.path.join(ROOT, 'configs', 'paths.yaml')))
+R = P['results_root']
+PC = os.path.join(R, 'pilot_composition')
+OUT = os.path.join(P['project_root'], 'release', 'idr-language-model-probes')
+SCRIPTS = ['pilot_composition_patterning.py', 'pilot_plm.py', 'pilot_disorder_scores.py', 'pilot_disorder_control.py', 'pilot_idr_labels.py', 'pilot_family_holdout.py',
+           'pilot_mech_attribution.py', 'ismb_attribution_example.py', 'ismb_collect_numbers.py', 'figures_ismb27.py', 'build_ismb_release.py']
+GAIVI = os.path.expanduser('~/Downloads/GAIVI_PLM')
+LICENSE = open(os.path.join(P['project_root'], 'release', 'kdd27-trust', 'LICENSE')).read() if os.path.exists(os.path.join(P['project_root'], 'release', 'kdd27-trust', 'LICENSE')) else None
+PAPER_SOURCES = ('summary_hardened.json', 'summary_order.json', 'plm/summary_plm', 'plm/summary_family', 'disorder/summary_control', 'idr_labels/', 'plm/summary_mech_attribution_8M')
+
+
+def clean(text: str) -> str:
+    """Remove personal paths and the working titles of unrelated projects from a copied text file."""
+    text = text.replace('$PROJECT', '$PROJECT')
+    text = re.sub(r'~/\s\'"]+', '~', text)
+    text = re.sub(r'/general/$USER/\s\'"]+', '/general/$USER', text)
+    text = re.sub(r'PILOT \(not part of the KDD paper\): ', '', text)
+    text = re.sub(r'PILOT \(not part of the KDD paper\)\.? ?', '', text)
+    text = re.sub(r'^PILOT: ', '', text, flags=re.M)
+    return text
+
+
+def copy_clean(src, dst):
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    try:
+        txt = open(src).read()
+    except UnicodeDecodeError:
+        shutil.copy(src, dst)
+        return
+    open(dst, 'w').write(clean(txt))
+
+
+def main():
+    shutil.rmtree(OUT, ignore_errors=True)
+    os.makedirs(OUT)
+    # code
+    for s in SCRIPTS:
+        copy_clean(os.path.join(ROOT, 'scripts', s), os.path.join(OUT, 'code', 'scripts', s))
+    pl = os.path.join(OUT, 'code', 'scripts', 'pilot_plm.py')
+    t = open(pl).read()
+    t = re.sub(r"NAS_ESM = '[^']*'", "NAS_ESM = os.environ.get('ESM2_DIR', os.path.join(P['project_root'], 'external', 'esm2'))   # folders esm2_t12_35M_UR50D, esm2_t30_150M_UR50D", t)
+    open(pl, 'w').write(t)
+    os.makedirs(os.path.join(OUT, 'code', 'configs'))
+    open(os.path.join(OUT, 'code', 'configs', 'paths.yaml'), 'w').write(
+        '# Run every script from the repository root, for example: python code/scripts/pilot_plm.py --stage probe\n'
+        'results_root: results\nproject_root: .\n')
+    if os.path.isdir(os.path.join(GAIVI, 'code')):
+        for f in os.listdir(os.path.join(GAIVI, 'code')):
+            if not f.startswith('._') and os.path.isfile(os.path.join(GAIVI, 'code', f)):
+                copy_clean(os.path.join(GAIVI, 'code', f), os.path.join(OUT, 'code', 'gaivi', f))
+        for f in ('setup_env.sh', 'check_cache.sh', 'submit.sh', 'jobs.tsv'):
+            if os.path.exists(os.path.join(GAIVI, f)):
+                copy_clean(os.path.join(GAIVI, f), os.path.join(OUT, 'code', 'gaivi', f))
+    # inputs in the layout the scripts expect
+    rp = os.path.join(OUT, 'results', 'pilot_composition')
+    os.makedirs(rp)
+    for f in ('regions.csv', 'labels.npy', 'terms.csv', 'protein_clusters.csv'):
+        shutil.copy(os.path.join(PC, f), os.path.join(rp, f))
+    os.makedirs(os.path.join(rp, 'disorder'))
+    shutil.copy(os.path.join(PC, 'disorder', 'meta_regions.csv'), os.path.join(rp, 'disorder', 'meta_regions.csv'))
+    reg = pd.read_csv(os.path.join(R, 'kdd27', 'regions', 'regions.tsv'), sep='\t', keep_default_na=False)
+    keep = pd.read_csv(os.path.join(PC, 'regions.csv'), usecols=['name']).name
+    reg = reg[reg.name.isin(keep)][['name', 'accession', 'start', 'end', 'protein_length']]
+    os.makedirs(os.path.join(OUT, 'results', 'kdd27', 'regions'))
+    reg.to_csv(os.path.join(OUT, 'results', 'kdd27', 'regions', 'regions.tsv'), sep='\t', index=False)
+    for d in ('uniprot_features', 'uniprot_families'):
+        shutil.copytree(os.path.join(P['project_root'], 'external', d), os.path.join(OUT, 'external', d), ignore=shutil.ignore_patterns('._*'))
+    # result tables behind the paper
+    tb = os.path.join(OUT, 'tables')
+    os.makedirs(tb)
+    plm = os.path.join(PC, 'plm')
+    for src, dst in (('auc_plm.csv', 'per_term_auc_esm2_8M.csv'), ('auc_plm_35M.csv', 'per_term_auc_esm2_35M.csv'), ('auc_plm_150M.csv', 'per_term_auc_esm2_150M.csv'),
+                     ('auc_plm_650M.csv', 'per_term_auc_esm2_650M.csv'), ('auc_plm_prott5.csv', 'per_term_auc_prott5_xl.csv'), ('auc_plm_8M-rand.csv', 'per_term_auc_esm2_8M_random_init.csv')):
+        shutil.copy(os.path.join(plm, src), os.path.join(tb, dst))
+    shutil.copy(os.path.join(PC, 'auc_hardened.csv'), os.path.join(tb, 'per_term_auc_length_composition_patterning.csv'))   # folds grouped by protein cluster, the baseline of the paper
+    shutil.copy(os.path.join(PC, 'auc_order.csv'), os.path.join(tb, 'per_term_auc_hand_built_features.csv'))
+    for f in ('summary_hardened.json', 'summary_order.json'):
+        shutil.copy(os.path.join(PC, f), os.path.join(tb, f))
+    for f in sorted(os.listdir(plm)):
+        if re.fullmatch(r'summary_plm(_[0-9A-Za-z-]+)?\.json|summary_family_[0-9A-Za-z]+\.csv|summary_mech_attribution_8M\.csv', f):
+            shutil.copy(os.path.join(plm, f), os.path.join(tb, f))
+    for f in sorted(os.listdir(os.path.join(PC, 'disorder'))):
+        if f.startswith('summary_control') and f.endswith('.csv'):
+            shutil.copy(os.path.join(PC, 'disorder', f), os.path.join(tb, f))
+    for f in ('summary_idr_labels_8M.csv', 'per_label_8M.csv'):
+        shutil.copy(os.path.join(PC, 'idr_labels', f), os.path.join(tb, f))
+    z = np.load(os.path.join(plm, 'attribution_example_8M.npz'))
+    pd.DataFrame({'position': np.arange(1, len(str(z['seq'])) + 1), 'residue': list(str(z['seq'])), 'in_annotated_motif': z['inside'], 'contribution_annotated': z['c_orig'],
+                  'residue_after_shuffle': list(str(z['shuf'])), 'contribution_after_shuffle': z['c_shuf']}).to_csv(os.path.join(tb, 'attribution_example_p04637.csv'), index=False)
+    nl = pd.read_csv(os.path.join(os.path.dirname(R), 'manuscript', 'ismb27', 'numbers_long.csv'))
+    nl = nl[nl.source.apply(lambda s: any(s.startswith(p) or s == p for p in ('summary_hardened.json', 'summary_order.json', 'plm/summary_plm_', 'plm/summary_plm.json', 'plm/summary_family',
+                                                                          'disorder/summary_control', 'idr_labels/', 'plm/summary_mech_attribution_8M')) and 'planted' not in s)]
+    nl.to_csv(os.path.join(tb, 'numbers_long.csv'), index=False)
+    # figures
+    figs = os.path.join(P['project_root'], 'manuscript', 'ismb27', 'figs')
+    if os.path.isdir(figs):
+        os.makedirs(os.path.join(OUT, 'figures'))
+        for f in sorted(os.listdir(figs)):
+            if f.endswith('.pdf') and not f.startswith('._'):
+                shutil.copy(os.path.join(figs, f), os.path.join(OUT, 'figures', f))
+    open(os.path.join(OUT, '.gitignore'), 'w').write('._*\n__pycache__/\n*.pyc\n.DS_Store\nresults/pilot_composition/plm/\n')
+    if LICENSE:
+        open(os.path.join(OUT, 'LICENSE'), 'w').write(LICENSE)
+    n_reg = len(keep)
+    open(os.path.join(OUT, 'README.md'), 'w').write(f"""# idr-language-model-probes
+
+Code and result tables for the ISMB 2027 paper "What Protein Language Models Know About Disordered Regions That Composition Does Not".
+
+The paper asks how much of the function class of a human intrinsically disordered region (IDR) can be read from composition, from hand-built order features and from the
+embeddings of protein language models (ESM-2 with 8, 35, 150 and 650 million parameters, and ProtT5-XL-UniRef50), with linear probes on {n_reg:,} regions and 379 Gene Ontology terms.
+
+Code is released under the MIT license (see `LICENSE`). The tables are derived from public sequences and annotations (UniProt and the Gene Ontology, CC BY 4.0).
+
+## Layout
+
+| Folder | What it holds |
+|---|---|
+| `tables/` | every result table behind the paper (see the map below) |
+| `figures/` | the vector files of the figures |
+| `results/pilot_composition/` | inputs in the layout the scripts expect: `regions.csv` (region name, UniProt accession, log length, sequence), `labels.npy` (regions x 379 Gene Ontology terms, propagated), `terms.csv`, `protein_clusters.csv` (MMseqs2 clusters at 30 percent identity), `disorder/meta_regions.csv` (metapredict summaries) |
+| `results/kdd27/regions/regions.tsv` | start, end and protein length of every region (the folder name is historical) |
+| `external/` | the UniProt feature and protein-family tables used for the region-level labels and the family holdout, with their source notes |
+| `code/scripts/` | the analysis scripts as used. Run them from the repository root, for example `python code/scripts/pilot_plm.py --stage probe` |
+| `code/gaivi/` | the GPU job that embeds the sequences with every model |
+| `code/configs/paths.yaml` | relative paths, so the scripts find `results/` and `external/` |
+
+## Map from the paper to the tables
+
+| Paper | Table |
+|---|---|
+| Table 1, hand-built features | `summary_hardened.json`, `summary_order.json`, `per_term_auc_length_composition_patterning.csv`, `per_term_auc_hand_built_features.csv` |
+| Table 1, language models and Figure 1b | `summary_plm.json`, `summary_plm_35M.json`, `summary_plm_150M.json`, `summary_plm_650M.json`, `summary_plm_prott5.json` (gain over composition and over the scrambled copy), per-term AUCs in `per_term_auc_*.csv` |
+| Random-initialization control | `summary_plm_8M-rand.json`, `per_term_auc_esm2_8M_random_init.csv` |
+| Figure 2 | `per_term_auc_prott5_xl.csv` |
+| Figure 3, family holdout | `summary_family_*.csv` |
+| Figure 3, adjustment for disorder scores and protein context | `summary_control*.csv` (rows `plm+disorder minus comp+disorder` and `comp+disorder minus comp`) |
+| Figure 4a, region-level labels | `per_label_8M.csv`, `summary_idr_labels_8M.csv` |
+| Figure 4b, motif tests | `summary_mech_attribution_8M.csv` |
+| Figure 5 | `attribution_example_p04637.csv` |
+| every number quoted in the text | `numbers_long.csv` (source file, entry, value) |
+
+## Rebuilding
+
+1. Embeddings. `code/gaivi/embed.py` writes the mean-pooled last-layer embedding of every region and of one scrambled copy for each model. It needs a GPU for the 650M and ProtT5 models. The scripts read the files as `results/pilot_composition/plm/<model>_real.npz` and `<model>_scr.npz`.
+   Model weights come from Hugging Face (`facebook/esm2_t6_8M_UR50D`, `esm2_t12_35M_UR50D`, `esm2_t30_150M_UR50D`, `esm2_t33_650M_UR50D`, `Rostlab/prot_t5_xl_half_uniref50-enc`). Set `ESM2_DIR` to the folder with the 35M and 150M checkpoints.
+2. Probes. `python code/scripts/pilot_composition_patterning.py --stage composition`, then `--stage hardened` and `--stage order`, then `python code/scripts/pilot_plm.py --stage probe`.
+3. Controls. `pilot_disorder_control.py --size <model>` (needs `disorder/meta_regions.csv`, rebuilt by `pilot_disorder_scores.py` from the proteome FASTA with metapredict), `pilot_family_holdout.py --size <model>` (needs `mmseqs`).
+4. Region-level labels and motif tests. `pilot_idr_labels.py`, `pilot_mech_attribution.py --size 8M`, `ismb_attribution_example.py`.
+5. Numbers and figures. `ismb_collect_numbers.py`, `figures_ismb27.py`.
+
+Check. Rebuilding the composition baseline from the shipped inputs gives a median AUC of 0.6045 over the 379 terms, as in `summary_hardened.json`, and the per-term AUCs agree with `per_term_auc_length_composition_patterning.csv` to within 0.002 for 368 of 379 terms (at most 0.007), the rest being numerical noise of the solver.
+
+The inputs of the label stage (`--stage labels` of `pilot_composition_patterning.py`) are the Gene Ontology file `go-basic.obo` of July 26, 2026 and the UniProt annotation file of release 2026_04, which are public. Its outputs are shipped here.
+
+## Requirements
+
+Python with NumPy, pandas, SciPy, scikit-learn, PyTorch, Transformers and PyYAML, MMseqs2 for the clusters, and metapredict version 3 for disorder scores. ProtT5-XL-UniRef50 has no license on its model card.
+""")
+    print('release folder:', OUT)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,6 @@
+Source: https://rest.uniprot.org/uniprotkb/stream (UniProt REST API), query (proteome:UP000005640) AND (reviewed:true), format tsv, compressed
+Fields: accession, ft_motif, ft_region, ft_compbias, ft_repeat, ft_zn_fing, ft_dna_bind, ft_coiled, ft_binding, ft_mod_res, ft_carbohyd, ft_lipid, ft_crosslnk, ft_domain
+Downloaded: 2026-12-20 (anonymous, no personal data in the request)
+File: human_features.tsv.gz  2523849 bytes  sha256 03ad3b4b5e7628d9b5ed12cdae4c7f628817dd97e86fad9cda74b594559647e4
+Content: 20,414 reviewed human entries with positional feature annotations. Used as region-level function labels (motifs, interaction regions, modified residues) and as a marker of folded content (domains, zinc fingers, coiled coils) for the composition and language-model pilot.
+License: UniProt data are released under CC BY 4.0 (UniProt's published policy; not re-read from the site today).

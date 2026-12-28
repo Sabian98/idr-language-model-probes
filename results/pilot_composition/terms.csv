@@ -1,0 +1,380 @@
+id,name,domain,n_regions,n_proteins
+GO:0000139,Golgi membrane,Cellular component,722,467
+GO:0000151,ubiquitin ligase complex,Cellular component,377,241
+GO:0000166,nucleotide binding,Molecular function,2033,1175
+GO:0000228,nuclear chromosome,Cellular component,284,155
+GO:0000287,magnesium ion binding,Molecular function,222,138
+GO:0000323,lytic vacuole,Cellular component,753,492
+GO:0000775,"chromosome, centromeric region",Cellular component,287,165
+GO:0000785,chromatin,Cellular component,2244,1230
+GO:0000793,condensed chromosome,Cellular component,302,167
+GO:0000922,spindle pole,Cellular component,286,143
+GO:0000976,transcription cis-regulatory region binding,Molecular function,2453,1412
+GO:0000977,RNA polymerase II transcription regulatory region sequence-specific DNA binding,Molecular function,2169,1266
+GO:0000978,RNA polymerase II cis-regulatory region sequence-specific DNA binding,Molecular function,1847,1066
+GO:0000981,"DNA-binding transcription factor activity, RNA polymerase II-specific",Molecular function,2234,1280
+GO:0000987,cis-regulatory region sequence-specific DNA binding,Molecular function,1882,1086
+GO:0001067,transcription regulatory region nucleic acid binding,Molecular function,2453,1412
+GO:0001216,DNA-binding transcription activator activity,Molecular function,729,416
+GO:0001217,DNA-binding transcription repressor activity,Molecular function,517,288
+GO:0001221,transcription coregulator binding,Molecular function,203,113
+GO:0001227,"DNA-binding transcription repressor activity, RNA polymerase II-specific",Molecular function,501,278
+GO:0001228,"DNA-binding transcription activator activity, RNA polymerase II-specific",Molecular function,709,405
+GO:0001664,G protein-coupled receptor binding,Molecular function,266,179
+GO:0001726,ruffle,Cellular component,229,122
+GO:0003674,molecular_function,Molecular function,17521,10821
+GO:0003676,nucleic acid binding,Molecular function,5291,3095
+GO:0003677,DNA binding,Molecular function,3529,1998
+GO:0003682,chromatin binding,Molecular function,740,403
+GO:0003690,double-stranded DNA binding,Molecular function,2669,1545
+GO:0003700,DNA-binding transcription factor activity,Molecular function,2415,1372
+GO:0003712,transcription coregulator activity,Molecular function,714,421
+GO:0003713,transcription coactivator activity,Molecular function,362,222
+GO:0003714,transcription corepressor activity,Molecular function,303,171
+GO:0003723,RNA binding,Molecular function,1949,1190
+GO:0003729,mRNA binding,Molecular function,456,276
+GO:0003774,cytoskeletal motor activity,Molecular function,221,98
+GO:0003779,actin binding,Molecular function,479,259
+GO:0003824,catalytic activity,Molecular function,5141,3274
+GO:0003924,GTPase activity,Molecular function,215,157
+GO:0004175,endopeptidase activity,Molecular function,399,261
+GO:0004386,helicase activity,Molecular function,216,106
+GO:0004518,nuclease activity,Molecular function,201,133
+GO:0004672,protein kinase activity,Molecular function,824,453
+GO:0004674,protein serine/threonine kinase activity,Molecular function,625,347
+GO:0004713,protein tyrosine kinase activity,Molecular function,253,126
+GO:0004842,ubiquitin-protein transferase activity,Molecular function,562,294
+GO:0004857,enzyme inhibitor activity,Molecular function,426,263
+GO:0004888,transmembrane signaling receptor activity,Molecular function,1130,728
+GO:0004930,G protein-coupled receptor activity,Molecular function,486,318
+GO:0005085,guanyl-nucleotide exchange factor activity,Molecular function,427,182
+GO:0005096,GTPase activator activity,Molecular function,382,199
+GO:0005102,signaling receptor binding,Molecular function,1440,925
+GO:0005178,integrin binding,Molecular function,216,107
+GO:0005198,structural molecule activity,Molecular function,952,528
+GO:0005201,extracellular matrix structural constituent,Molecular function,238,104
+GO:0005215,transporter activity,Molecular function,1542,892
+GO:0005216,monoatomic ion channel activity,Molecular function,664,354
+GO:0005244,voltage-gated monoatomic ion channel activity,Molecular function,273,142
+GO:0005261,monoatomic cation channel activity,Molecular function,546,276
+GO:0005262,calcium channel activity,Molecular function,224,99
+GO:0005319,lipid carrier activity,Molecular function,247,108
+GO:0005488,binding,Molecular function,13853,8394
+GO:0005509,calcium ion binding,Molecular function,922,490
+GO:0005515,protein binding,Molecular function,8186,4899
+GO:0005516,calmodulin binding,Molecular function,209,104
+GO:0005524,ATP binding,Molecular function,1649,886
+GO:0005539,glycosaminoglycan binding,Molecular function,204,105
+GO:0005543,phospholipid binding,Molecular function,485,284
+GO:0005575,cellular_component,Cellular component,20298,12742
+GO:0005576,extracellular region,Cellular component,3843,2433
+GO:0005614,interstitial matrix,Cellular component,339,185
+GO:0005622,intracellular anatomical structure,Cellular component,16829,10448
+GO:0005634,nucleus,Cellular component,9067,5440
+GO:0005635,nuclear envelope,Cellular component,552,305
+GO:0005654,nucleoplasm,Cellular component,5006,2944
+GO:0005667,transcription regulator complex,Cellular component,738,432
+GO:0005681,spliceosomal complex,Cellular component,247,161
+GO:0005694,chromosome,Cellular component,2947,1663
+GO:0005730,nucleolus,Cellular component,1068,642
+GO:0005737,cytoplasm,Cellular component,12281,7752
+GO:0005739,mitochondrion,Cellular component,1417,1094
+GO:0005740,mitochondrial envelope,Cellular component,630,510
+GO:0005743,mitochondrial inner membrane,Cellular component,371,326
+GO:0005759,mitochondrial matrix,Cellular component,483,417
+GO:0005764,lysosome,Cellular component,753,492
+GO:0005765,lysosomal membrane,Cellular component,455,298
+GO:0005768,endosome,Cellular component,1206,751
+GO:0005769,early endosome,Cellular component,486,311
+GO:0005770,late endosome,Cellular component,350,218
+GO:0005773,vacuole,Cellular component,868,555
+GO:0005774,vacuolar membrane,Cellular component,502,324
+GO:0005783,endoplasmic reticulum,Cellular component,1982,1247
+GO:0005788,endoplasmic reticulum lumen,Cellular component,335,227
+GO:0005789,endoplasmic reticulum membrane,Cellular component,1157,705
+GO:0005794,Golgi apparatus,Cellular component,1799,1074
+GO:0005795,Golgi stack,Cellular component,206,114
+GO:0005802,trans-Golgi network,Cellular component,354,195
+GO:0005813,centrosome,Cellular component,893,462
+GO:0005814,centriole,Cellular component,290,132
+GO:0005815,microtubule organizing center,Cellular component,1112,579
+GO:0005819,spindle,Cellular component,550,299
+GO:0005829,cytosol,Cellular component,5343,3211
+GO:0005856,cytoskeleton,Cellular component,3076,1664
+GO:0005874,microtubule,Cellular component,443,236
+GO:0005875,microtubule associated complex,Cellular component,234,117
+GO:0005882,intermediate filament,Cellular component,230,141
+GO:0005886,plasma membrane,Cellular component,6198,3795
+GO:0005911,cell-cell junction,Cellular component,670,370
+GO:0005912,adherens junction,Cellular component,272,156
+GO:0005925,focal adhesion,Cellular component,411,248
+GO:0005929,cilium,Cellular component,1066,576
+GO:0005930,axoneme,Cellular component,279,157
+GO:0005938,cell cortex,Cellular component,372,198
+GO:0008017,microtubule binding,Molecular function,454,216
+GO:0008021,synaptic vesicle,Cellular component,225,146
+GO:0008047,enzyme activator activity,Molecular function,751,433
+GO:0008092,cytoskeletal protein binding,Molecular function,1316,684
+GO:0008094,"ATP-dependent activity, acting on DNA",Molecular function,218,95
+GO:0008134,transcription factor binding,Molecular function,822,476
+GO:0008233,peptidase activity,Molecular function,611,390
+GO:0008234,cysteine-type peptidase activity,Molecular function,213,123
+GO:0008237,metallopeptidase activity,Molecular function,208,131
+GO:0008270,zinc ion binding,Molecular function,1119,620
+GO:0008289,lipid binding,Molecular function,723,441
+GO:0008324,monoatomic cation transmembrane transporter activity,Molecular function,886,505
+GO:0009897,external side of plasma membrane,Cellular component,316,233
+GO:0009925,basal plasma membrane,Cellular component,396,217
+GO:0009986,cell surface,Cellular component,953,630
+GO:0010008,endosome membrane,Cellular component,642,423
+GO:0012505,endomembrane system,Cellular component,4914,3045
+GO:0012506,vesicle membrane,Cellular component,1416,886
+GO:0014069,postsynaptic density,Cellular component,350,202
+GO:0015075,monoatomic ion transmembrane transporter activity,Molecular function,1018,589
+GO:0015079,potassium ion transmembrane transporter activity,Molecular function,241,139
+GO:0015081,sodium ion transmembrane transporter activity,Molecular function,262,153
+GO:0015085,calcium ion transmembrane transporter activity,Molecular function,251,114
+GO:0015267,channel activity,Molecular function,702,385
+GO:0015276,ligand-gated monoatomic ion channel activity,Molecular function,271,161
+GO:0015291,secondary active transmembrane transporter activity,Molecular function,330,208
+GO:0015629,actin cytoskeleton,Cellular component,760,416
+GO:0015630,microtubule cytoskeleton,Cellular component,1738,911
+GO:0015631,tubulin binding,Molecular function,591,299
+GO:0016020,membrane,Cellular component,9809,6122
+GO:0016247,channel regulator activity,Molecular function,202,121
+GO:0016301,kinase activity,Molecular function,958,533
+GO:0016323,basolateral plasma membrane,Cellular component,347,198
+GO:0016324,apical plasma membrane,Cellular component,488,301
+GO:0016462,pyrophosphatase activity,Molecular function,899,508
+GO:0016491,oxidoreductase activity,Molecular function,357,293
+GO:0016604,nuclear body,Cellular component,1060,601
+GO:0016607,nuclear speck,Cellular component,525,309
+GO:0016740,transferase activity,Molecular function,2273,1391
+GO:0016746,acyltransferase activity,Molecular function,768,440
+GO:0016755,aminoacyltransferase activity,Molecular function,616,325
+GO:0016772,"transferase activity, transferring phosphorus-containing groups",Molecular function,1083,617
+GO:0016773,"phosphotransferase activity, alcohol group as acceptor",Molecular function,912,509
+GO:0016787,hydrolase activity,Molecular function,2238,1414
+GO:0016788,"hydrolase activity, acting on ester bonds",Molecular function,615,418
+GO:0016791,phosphatase activity,Molecular function,259,175
+GO:0016817,"hydrolase activity, acting on acid anhydrides",Molecular function,903,510
+GO:0016818,"hydrolase activity, acting on acid anhydrides, in phosphorus-containing anhydrides",Molecular function,903,510
+GO:0016853,isomerase activity,Molecular function,516,271
+GO:0016887,ATP hydrolysis activity,Molecular function,660,325
+GO:0017076,purine nucleotide binding,Molecular function,1925,1096
+GO:0017111,ribonucleoside triphosphate phosphatase activity,Molecular function,868,479
+GO:0019001,guanyl nucleotide binding,Molecular function,203,154
+GO:0019207,kinase regulator activity,Molecular function,349,201
+GO:0019787,ubiquitin-like protein transferase activity,Molecular function,609,319
+GO:0019866,organelle inner membrane,Cellular component,422,362
+GO:0019867,outer membrane,Cellular component,246,158
+GO:0019887,protein kinase regulator activity,Molecular function,316,185
+GO:0019899,enzyme binding,Molecular function,2623,1534
+GO:0019900,kinase binding,Molecular function,1025,588
+GO:0019901,protein kinase binding,Molecular function,913,530
+GO:0019902,phosphatase binding,Molecular function,258,152
+GO:0019904,protein domain specific binding,Molecular function,740,436
+GO:0022803,passive transmembrane transporter activity,Molecular function,702,385
+GO:0022804,active transmembrane transporter activity,Molecular function,485,305
+GO:0022832,voltage-gated channel activity,Molecular function,274,143
+GO:0022834,ligand-gated channel activity,Molecular function,274,163
+GO:0022836,gated channel activity,Molecular function,486,264
+GO:0022843,voltage-gated monoatomic cation channel activity,Molecular function,244,125
+GO:0022857,transmembrane transporter activity,Molecular function,1348,808
+GO:0030016,myofibril,Cellular component,342,160
+GO:0030017,sarcomere,Cellular component,311,146
+GO:0030018,Z disc,Cellular component,215,86
+GO:0030027,lamellipodium,Cellular component,272,141
+GO:0030054,cell junction,Cellular component,2534,1460
+GO:0030055,cell-substrate junction,Cellular component,437,255
+GO:0030133,transport vesicle,Cellular component,464,293
+GO:0030135,coated vesicle,Cellular component,280,192
+GO:0030136,clathrin-coated vesicle,Cellular component,206,142
+GO:0030139,endocytic vesicle,Cellular component,332,223
+GO:0030141,secretory granule,Cellular component,786,513
+GO:0030234,enzyme regulator activity,Molecular function,1719,947
+GO:0030312,external encapsulating structure,Cellular component,726,384
+GO:0030424,axon,Cellular component,864,453
+GO:0030425,dendrite,Cellular component,813,466
+GO:0030426,growth cone,Cellular component,216,110
+GO:0030427,site of polarized growth,Cellular component,218,111
+GO:0030496,midbody,Cellular component,248,133
+GO:0030545,signaling receptor regulator activity,Molecular function,528,396
+GO:0030546,signaling receptor activator activity,Molecular function,493,371
+GO:0030554,adenyl nucleotide binding,Molecular function,1746,959
+GO:0030658,transport vesicle membrane,Cellular component,261,159
+GO:0030659,cytoplasmic vesicle membrane,Cellular component,1402,876
+GO:0030667,secretory granule membrane,Cellular component,334,202
+GO:0030674,protein-macromolecule adaptor activity,Molecular function,1248,723
+GO:0030695,GTPase regulator activity,Molecular function,802,384
+GO:0031012,extracellular matrix,Cellular component,725,383
+GO:0031090,organelle membrane,Cellular component,3757,2432
+GO:0031252,cell leading edge,Cellular component,586,299
+GO:0031253,cell projection membrane,Cellular component,491,259
+GO:0031256,leading edge membrane,Cellular component,276,133
+GO:0031267,small GTPase binding,Molecular function,391,209
+GO:0031410,cytoplasmic vesicle,Cellular component,2661,1657
+GO:0031461,cullin-RING ubiquitin ligase complex,Cellular component,221,153
+GO:0031514,motile cilium,Cellular component,367,204
+GO:0031625,ubiquitin protein ligase binding,Molecular function,325,205
+GO:0031674,I band,Cellular component,229,96
+GO:0031901,early endosome membrane,Cellular component,251,163
+GO:0031965,nuclear membrane,Cellular component,341,187
+GO:0031966,mitochondrial membrane,Cellular component,610,492
+GO:0031967,organelle envelope,Cellular component,1157,798
+GO:0031968,organelle outer membrane,Cellular component,244,156
+GO:0031974,membrane-enclosed lumen,Cellular component,6466,4001
+GO:0031981,nuclear lumen,Cellular component,5366,3170
+GO:0031982,vesicle,Cellular component,4046,2448
+GO:0031983,vesicle lumen,Cellular component,236,165
+GO:0031984,organelle subcompartment,Cellular component,1623,951
+GO:0032279,asymmetric synapse,Cellular component,365,209
+GO:0032553,ribonucleotide binding,Molecular function,1884,1062
+GO:0032555,purine ribonucleotide binding,Molecular function,1871,1051
+GO:0032559,adenyl ribonucleotide binding,Molecular function,1697,918
+GO:0032991,protein-containing complex,Cellular component,6507,3959
+GO:0032993,protein-DNA complex,Cellular component,217,141
+GO:0034702,monoatomic ion channel complex,Cellular component,465,233
+GO:0034703,cation channel complex,Cellular component,393,181
+GO:0034774,secretory granule lumen,Cellular component,230,162
+GO:0035639,purine ribonucleoside triphosphate binding,Molecular function,1812,1012
+GO:0035770,ribonucleoprotein granule,Cellular component,865,518
+GO:0036064,ciliary basal body,Cellular component,292,149
+GO:0036094,small molecule binding,Molecular function,4863,2861
+GO:0036126,sperm flagellum,Cellular component,269,157
+GO:0036464,cytoplasmic ribonucleoprotein granule,Cellular component,284,174
+GO:0036477,somatodendritic compartment,Cellular component,1043,609
+GO:0038023,signaling receptor activity,Molecular function,1473,956
+GO:0042175,nuclear outer membrane-endoplasmic reticulum membrane network,Cellular component,1185,721
+GO:0042393,histone binding,Molecular function,310,142
+GO:0042578,phosphoric ester hydrolase activity,Molecular function,360,240
+GO:0042802,identical protein binding,Molecular function,2336,1455
+GO:0042803,protein homodimerization activity,Molecular function,766,476
+GO:0042995,cell projection,Cellular component,2999,1652
+GO:0043005,neuron projection,Cellular component,1652,915
+GO:0043025,neuronal cell body,Cellular component,563,335
+GO:0043167,ion binding,Molecular function,4695,2741
+GO:0043168,anion binding,Molecular function,2518,1494
+GO:0043169,cation binding,Molecular function,2695,1530
+GO:0043197,dendritic spine,Cellular component,234,137
+GO:0043204,perikaryon,Cellular component,214,120
+GO:0043226,organelle,Cellular component,16054,9909
+GO:0043227,membrane-bounded organelle,Cellular component,14960,9265
+GO:0043228,membraneless organelle,Cellular component,7402,4221
+GO:0043229,intracellular organelle,Cellular component,15213,9416
+GO:0043230,extracellular organelle,Cellular component,1916,1151
+GO:0043231,intracellular membrane-bounded organelle,Cellular component,13653,8540
+GO:0043232,intracellular membraneless organelle,Cellular component,7399,4219
+GO:0043233,organelle lumen,Cellular component,6466,4001
+GO:0043235,signaling receptor complex,Cellular component,603,376
+GO:0043292,contractile muscle fiber,Cellular component,347,163
+GO:0043296,apical junction complex,Cellular component,213,114
+GO:0043565,sequence-specific DNA binding,Molecular function,2717,1554
+GO:0044297,cell body,Cellular component,618,360
+GO:0044309,neuron spine,Cellular component,234,137
+GO:0044389,ubiquitin-like protein ligase binding,Molecular function,349,221
+GO:0044877,protein-containing complex binding,Molecular function,1381,821
+GO:0045111,intermediate filament cytoskeleton,Cellular component,286,154
+GO:0045121,membrane raft,Cellular component,333,208
+GO:0045177,apical part of cell,Cellular component,562,339
+GO:0045178,basal part of cell,Cellular component,415,226
+GO:0045202,synapse,Cellular component,1625,940
+GO:0045211,postsynaptic membrane,Cellular component,358,202
+GO:0045296,cadherin binding,Molecular function,411,239
+GO:0046872,metal ion binding,Molecular function,2576,1450
+GO:0046873,metal ion transmembrane transporter activity,Molecular function,715,382
+GO:0046914,transition metal ion binding,Molecular function,1282,749
+GO:0046982,protein heterodimerization activity,Molecular function,323,216
+GO:0046983,protein dimerization activity,Molecular function,1174,741
+GO:0048018,receptor ligand activity,Molecular function,483,365
+GO:0048471,perinuclear region of cytoplasm,Cellular component,855,493
+GO:0050839,cell adhesion molecule binding,Molecular function,856,478
+GO:0051015,actin filament binding,Molecular function,256,130
+GO:0051020,GTPase binding,Molecular function,428,235
+GO:0055037,recycling endosome,Cellular component,238,150
+GO:0060089,molecular transducer activity,Molecular function,1473,956
+GO:0060090,molecular adaptor activity,Molecular function,1501,863
+GO:0060205,cytoplasmic vesicle lumen,Cellular component,233,164
+GO:0060589,nucleoside-triphosphatase regulator activity,Molecular function,826,398
+GO:0061134,peptidase regulator activity,Molecular function,217,121
+GO:0061629,RNA polymerase II-specific DNA-binding transcription factor binding,Molecular function,477,281
+GO:0061630,ubiquitin protein ligase activity,Molecular function,487,253
+GO:0061659,ubiquitin-like protein ligase activity,Molecular function,512,267
+GO:0061695,"transferase complex, transferring phosphorus-containing groups",Cellular component,338,212
+GO:0065010,extracellular membrane-bounded organelle,Cellular component,1916,1151
+GO:0070013,intracellular organelle lumen,Cellular component,6466,4001
+GO:0070062,extracellular exosome,Cellular component,1885,1134
+GO:0070161,anchoring junction,Cellular component,1049,585
+GO:0070382,exocytic vesicle,Cellular component,251,163
+GO:0071944,cell periphery,Cellular component,6316,3866
+GO:0072686,mitotic spindle,Cellular component,252,123
+GO:0090575,RNA polymerase II transcription regulator complex,Cellular component,400,245
+GO:0097014,ciliary plasm,Cellular component,279,157
+GO:0097060,synaptic membrane,Cellular component,511,287
+GO:0097367,carbohydrate derivative binding,Molecular function,2169,1236
+GO:0097447,dendritic tree,Cellular component,814,467
+GO:0097708,intracellular vesicle,Cellular component,2665,1658
+GO:0097729,9+2 motile cilium,Cellular component,288,165
+GO:0097730,non-motile cilium,Cellular component,211,116
+GO:0098552,side of membrane,Cellular component,548,385
+GO:0098562,cytoplasmic side of membrane,Cellular component,217,143
+GO:0098588,bounding membrane of organelle,Cellular component,2362,1501
+GO:0098590,plasma membrane region,Cellular component,1658,950
+GO:0098687,chromosomal region,Cellular component,445,260
+GO:0098772,molecular function regulator activity,Molecular function,2656,1606
+GO:0098791,Golgi apparatus subcompartment,Cellular component,521,284
+GO:0098793,presynapse,Cellular component,619,367
+GO:0098794,postsynapse,Cellular component,774,438
+GO:0098796,membrane protein complex,Cellular component,1312,812
+GO:0098797,plasma membrane protein complex,Cellular component,790,457
+GO:0098802,plasma membrane signaling receptor complex,Cellular component,223,164
+GO:0098827,endoplasmic reticulum subcompartment,Cellular component,1162,707
+GO:0098852,lytic vacuole membrane,Cellular component,455,298
+GO:0098857,membrane microdomain,Cellular component,334,209
+GO:0098858,actin-based cell projection,Cellular component,320,166
+GO:0098978,glutamatergic synapse,Cellular component,204,109
+GO:0098984,neuron to neuron synapse,Cellular component,374,216
+GO:0099080,supramolecular complex,Cellular component,2201,1230
+GO:0099081,supramolecular polymer,Cellular component,1184,628
+GO:0099094,ligand-gated monoatomic cation channel activity,Molecular function,208,118
+GO:0099503,secretory vesicle,Cellular component,975,636
+GO:0099512,supramolecular fiber,Cellular component,1184,628
+GO:0099513,polymeric cytoskeletal fiber,Cellular component,773,439
+GO:0099572,postsynaptic specialization,Cellular component,377,221
+GO:0106310,protein serine kinase activity,Molecular function,539,297
+GO:0110165,cellular anatomical structure,Cellular component,20264,12718
+GO:0120025,plasma membrane bounded cell projection,Cellular component,2988,1648
+GO:0120543,macromolecular conformation isomerase activity,Molecular function,450,215
+GO:0120544,polypeptide conformation or assembly isomerase activity,Molecular function,221,99
+GO:0120545,nucleic acid conformation isomerase activity,Molecular function,229,116
+GO:0140096,"catalytic activity, acting on a protein",Molecular function,2684,1598
+GO:0140097,"catalytic activity, acting on DNA",Molecular function,368,191
+GO:0140098,"catalytic activity, acting on RNA",Molecular function,453,295
+GO:0140104,molecular carrier activity,Molecular function,361,184
+GO:0140110,transcription regulator activity,Molecular function,3094,1780
+GO:0140149,non-collagenous component of interstitial matrix,Cellular component,276,146
+GO:0140151,solid phase of interstitial matrix,Cellular component,295,161
+GO:0140168,nuclear ribonucleoprotein granule,Cellular component,590,347
+GO:0140297,DNA-binding transcription factor binding,Molecular function,660,389
+GO:0140463,chromatin-protein adaptor activity,Molecular function,246,123
+GO:0140513,nuclear protein-containing complex,Cellular component,1711,1031
+GO:0140535,intracellular protein-containing complex,Cellular component,1014,624
+GO:0140640,"catalytic activity, acting on a nucleic acid",Molecular function,775,460
+GO:0140657,ATP-dependent activity,Molecular function,849,429
+GO:0140677,molecular function activator activity,Molecular function,1304,839
+GO:0140678,molecular function inhibitor activity,Molecular function,615,380
+GO:0140993,histone modifying activity,Molecular function,281,151
+GO:0141108,transporter regulator activity,Molecular function,213,130
+GO:0150034,distal axon,Cellular component,336,187
+GO:1901265,nucleoside phosphate binding,Molecular function,2050,1187
+GO:1901363,heterocyclic compound binding,Molecular function,2126,1249
+GO:1901681,sulfur compound binding,Molecular function,249,139
+GO:1901981,phosphatidylinositol phosphate binding,Molecular function,236,126
+GO:1902494,catalytic complex,Cellular component,1944,1246
+GO:1902495,transmembrane transporter complex,Cellular component,564,318
+GO:1903561,extracellular vesicle,Cellular component,1916,1151
+GO:1904949,ATPase complex,Cellular component,221,110
+GO:1990234,transferase complex,Cellular component,1039,659
+GO:1990351,transporter complex,Cellular component,613,339
+GO:1990837,sequence-specific double-stranded DNA binding,Molecular function,2546,1467
+GO:1990904,ribonucleoprotein complex,Cellular component,694,470
