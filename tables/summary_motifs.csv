@@ -1,0 +1,2 @@
+patterns,median_auc,median_auc_comp,gain_auc,gain_auc_lo,gain_auc_hi,terms_auc_at_least_0.7,terms_gain_ci_above_zero,terms_gain_above_0.02,median_aupr,gain_aupr,gain_aupr_lo,gain_aupr_hi,gain_auc_scrambled_copy
+73,0.6041239250516063,0.604535933073008,0.0019238543220047716,-0.0009789885235589677,0.004808737691260368,37,73,69,0.0505682127449599,0.006751030807017884,0.005415510809604492,0.0080268038485228,-0.013934997635494582

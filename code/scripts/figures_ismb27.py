@@ -110,6 +110,8 @@ def gains():
                      ('patch', 'Runs and patches'), ('period', 'Periodicity and entropy'), ('allord', 'All hand-built features')):
         g, n = o[f'{key}_gain'], o[f'{key}_net_gain']
         rows.append(('hand', lab, g['mean'], g['mean_ci'][0], g['mean_ci'][1], g['mean'] - n['mean']))
+    mo = pd.read_csv(os.path.join(RES, 'plm', 'summary_motifs.csv')).iloc[0]
+    rows.append(('hand', 'Known motifs and repeats', mo.gain_auc, mo.gain_auc_lo, mo.gain_auc_hi, mo.gain_auc_scrambled_copy))
     for suffix, lab, grp in (('', 'ESM-2 8M', 'esm'), ('_35M', 'ESM-2 35M', 'esm'), ('_150M', 'ESM-2 150M', 'esm'), ('_650M', 'ESM-2 650M', 'esm'), ('_prott5', 'ProtT5-XL', 'prot')):
         d = json.load(open(os.path.join(RES, 'plm', f'summary_plm{suffix}.json')))
         g, n = d['plm_last_gain'], d['plm_last_net_gain']
@@ -197,7 +199,7 @@ def fig_overview():
     # panel b, gains
     axb = fig.add_axes([0.655, 0.17, 0.190, 0.73])
     rows = gains()
-    y = np.array([11, 10, 9, 8, 7, 6, 4.2, 3.2, 2.2, 1.2, 0.2])
+    y = np.array([12, 11, 10, 9, 8, 7, 6, 4.2, 3.2, 2.2, 1.2, 0.2])
     col = {'hand': (DEC, DEC_L), 'esm': (FIX, FIX_L), 'prot': (ST, ST_L)}
     axb.axvline(0, color=REF, lw=1.0, zorder=0)
     for yi, (grp, lab, g, lo, hi, scr) in zip(y, rows):
@@ -221,7 +223,9 @@ def fig_overview():
     # panel c, the same gains for AUPR
     axc = fig.add_axes([0.875, 0.17, 0.115, 0.73], sharey=axb)
     ap = pd.read_csv(os.path.join(RES, 'plm', 'summary_aupr.csv')).set_index('feature_set')
-    keys = ['nard', 'dip8', 'dip20', 'patch', 'period', 'allord', 'esm2_8M', 'esm2_35M', 'esm2_150M', 'esm2_650M', 'prott5']
+    mo = pd.read_csv(os.path.join(RES, 'plm', 'summary_motifs.csv')).iloc[0]
+    ap.loc['motif'] = {'gain_ci_lo': mo.gain_aupr_lo, 'gain_ci_hi': mo.gain_aupr_hi, 'gain_over_composition': mo.gain_aupr}
+    keys = ['nard', 'dip8', 'dip20', 'patch', 'period', 'allord', 'motif', 'esm2_8M', 'esm2_35M', 'esm2_150M', 'esm2_650M', 'prott5']
     axc.axvline(0, color=REF, lw=1.0, zorder=0)
     for yi, (grp, lab, *_), k in zip(y, rows, keys):
         f, e = col[grp]

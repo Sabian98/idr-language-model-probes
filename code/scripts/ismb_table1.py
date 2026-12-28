@@ -34,12 +34,15 @@ def main():
     per_order = pd.read_csv(os.path.join(RES, 'auc_order.csv'))
     per_hard = pd.read_csv(os.path.join(RES, 'auc_hardened.csv'))
     ap = pd.read_csv(os.path.join(PLM, 'summary_aupr.csv')).set_index('feature_set')
+    mo = pd.read_csv(os.path.join(PLM, 'summary_motifs.csv')).iloc[0]
+    ap.loc['motif'] = {'median_aupr': mo.median_aupr, 'gain_over_composition': mo.gain_aupr, 'gain_ci_lo': mo.gain_aupr_lo, 'gain_ci_hi': mo.gain_aupr_hi}
     rows = [('Length only', hard['length'], None, None, int((per_hard.auc_logit_length >= 0.7).sum()), 'length', None),
             ('Composition', order['median_auc']['comp'], None, None, int((per_order.auc_logit_comp >= 0.7).sum()), 'comp', None)]
     for key, lab in (('nard', 'NARDINI-like patterning'), ('dip8', 'Dipeptides, 8 residue types'), ('dip20', 'Dipeptides, 20 amino acids'), ('patch', 'Runs and patches'),
                      ('period', 'Periodicity and entropy'), ('allord', 'All hand-built features')):
         g = order[f'{key}_gain']
         rows.append(('\\quad + ' + lab, order['median_auc'][key], (g['mean'], g['mean_ci'][0], g['mean_ci'][1]), None, int((per_order[f'auc_logit_{key}'] >= 0.7).sum()), key, None))
+    rows.append(('\\quad + Known motifs and repeats', mo.median_auc, (mo.gain_auc, mo.gain_auc_lo, mo.gain_auc_hi), None, int(mo['terms_auc_at_least_0.7']), 'motif', None))
     for suffix, lab, ak, pf in (('', 'ESM-2, 8M parameters', 'esm2_8M', 'auc_plm.csv'), ('_35M', 'ESM-2, 35M parameters', 'esm2_35M', 'auc_plm_35M.csv'),
                                 ('_150M', 'ESM-2, 150M parameters', 'esm2_150M', 'auc_plm_150M.csv'), ('_650M', 'ESM-2, 650M parameters', 'esm2_650M', 'auc_plm_650M.csv'),
                                 ('_prott5', 'ProtT5-XL-UniRef50', 'prott5', 'auc_plm_prott5.csv')):
@@ -54,7 +57,7 @@ def main():
         gap = '' if ak == 'comp' else f'{f3(a.gain_over_composition)} {iv(a.gain_ci_lo, a.gain_ci_hi)}'
         cells = [lab, f3(med), '' if gain is None else f'{f3(gain[0])} {iv(gain[1], gain[2])}', '' if scr is None else f3(scr), str(n07), f3(a.median_aupr), gap]
         tex.append(' & '.join(cells) + ' \\\\')
-        if k in (7,):
+        if k in (8,):
             tex.append('\\midrule')
         out.append({'feature_set': lab.replace('\\quad + ', '+ '), 'median_auc': med, 'gain_auc': None if gain is None else gain[0], 'gain_auc_lo': None if gain is None else gain[1],
                     'gain_auc_hi': None if gain is None else gain[2], 'gain_over_scrambled': scr, 'terms_auc_at_least_0.7': n07, 'median_aupr': a.median_aupr,

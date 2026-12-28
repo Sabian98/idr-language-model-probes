@@ -1,0 +1,2 @@
+min_len,regions,proteins,terms,mean_gain,ci_lo,ci_hi,median_auc_comp,median_auc_plm,mean_gain_full_analysis_same_terms,terms_gain_above_0.02
+40,17081,11522,326,0.07346297976887121,0.06878130883832653,0.07804376901225177,0.6070414734881128,0.6822477044055035,0.06553295764793216,304
