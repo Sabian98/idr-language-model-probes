@@ -1,6 +1,6 @@
 # idr-language-model-probes
 
-Code and result tables for the ISMB 2027 paper "What Protein Language Models Know About Disordered Regions That Composition Does Not".
+Code and result tables for the ISMB 2027 paper "Protein Language Models Carry Function Information in Human Disordered Regions Beyond Composition".
 
 The paper asks how much of the function class of a human intrinsically disordered region (IDR) can be read from composition, from hand-built order features and from the
 embeddings of protein language models (ESM-2 with 8, 35, 150 and 650 million parameters, and ProtT5-XL-UniRef50), with linear probes on 20,718 regions and 379 Gene Ontology terms.
@@ -24,7 +24,9 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 
 | Paper | Table |
 |---|---|
+| Table 1 | `table1.csv` (every column), built by `code/scripts/ismb_table1.py` from the files below |
 | Table 1, hand-built features | `summary_hardened.json`, `summary_order.json`, `per_term_auc_length_composition_patterning.csv`, `per_term_auc_hand_built_features.csv` |
+| Table 1 and Figure 1c, AUPR | `summary_aupr.csv`, `aupr_per_term.csv` |
 | Table 1, language models and Figure 1b | `summary_plm.json`, `summary_plm_35M.json`, `summary_plm_150M.json`, `summary_plm_650M.json`, `summary_plm_prott5.json` (gain over composition and over the scrambled copy), per-term AUCs in `per_term_auc_*.csv` |
 | Random-initialization control | `summary_plm_8M-rand.json`, `per_term_auc_esm2_8M_random_init.csv` |
 | Figure 2 | `per_term_auc_prott5_xl.csv` |
@@ -32,7 +34,8 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 | Figure 3, adjustment for disorder scores and protein context | `summary_control*.csv` (rows `plm+disorder minus comp+disorder` and `comp+disorder minus comp`) |
 | Figure 4a, region-level labels | `per_label_8M.csv`, `summary_idr_labels_8M.csv` |
 | Figure 4b, motif tests | `summary_mech_attribution_8M.csv` |
-| Figure 5 | `attribution_example_p04637.csv` |
+| Figure 5a and 5b | `attribution_example_p04637.csv` |
+| Figure 5c | `attribution_auc_per_region_nls.csv` |
 | every number quoted in the text | `numbers_long.csv` (source file, entry, value) |
 
 ## Rebuilding
@@ -40,6 +43,7 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 1. Embeddings. `code/gaivi/embed.py` writes the mean-pooled last-layer embedding of every region and of one scrambled copy for each model. It needs a GPU for the 650M and ProtT5 models. The scripts read the files as `results/pilot_composition/plm/<model>_real.npz` and `<model>_scr.npz`.
    Model weights come from Hugging Face (`facebook/esm2_t6_8M_UR50D`, `esm2_t12_35M_UR50D`, `esm2_t30_150M_UR50D`, `esm2_t33_650M_UR50D`, `Rostlab/prot_t5_xl_half_uniref50-enc`). Set `ESM2_DIR` to the folder with the 35M and 150M checkpoints.
 2. Probes. `python code/scripts/pilot_composition_patterning.py --stage composition`, then `--stage hardened` and `--stage order`, then `python code/scripts/pilot_plm.py --stage probe`.
+   AUPR. `python code/scripts/ismb_aupr.py` repeats these probes for every feature set and stores the average precision of every term. `python code/scripts/ismb_table1.py` assembles Table 1 from the result files.
 3. Controls. `pilot_disorder_control.py --size <model>` (needs `disorder/meta_regions.csv`, rebuilt by `pilot_disorder_scores.py` from the proteome FASTA with metapredict), `pilot_family_holdout.py --size <model>` (needs `mmseqs`).
 4. Region-level labels and motif tests. `pilot_idr_labels.py`, `pilot_mech_attribution.py --size 8M`, `ismb_attribution_example.py`.
 5. Numbers and figures. `ismb_collect_numbers.py`, `figures_ismb27.py`.

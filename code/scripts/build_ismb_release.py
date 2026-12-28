@@ -28,7 +28,7 @@ R = P['results_root']
 PC = os.path.join(R, 'pilot_composition')
 OUT = os.path.join(P['project_root'], 'release', 'idr-language-model-probes')
 SCRIPTS = ['pilot_composition_patterning.py', 'pilot_plm.py', 'pilot_disorder_scores.py', 'pilot_disorder_control.py', 'pilot_idr_labels.py', 'pilot_family_holdout.py',
-           'pilot_mech_attribution.py', 'ismb_attribution_example.py', 'ismb_collect_numbers.py', 'figures_ismb27.py', 'build_ismb_release.py']
+           'pilot_mech_attribution.py', 'ismb_attribution_example.py', 'ismb_aupr.py', 'ismb_table1.py', 'ismb_collect_numbers.py', 'figures_ismb27.py', 'build_ismb_release.py']
 GAIVI = os.path.expanduser('~/Downloads/GAIVI_PLM')
 LICENSE = open(os.path.join(P['project_root'], 'release', 'kdd27-trust', 'LICENSE')).read() if os.path.exists(os.path.join(P['project_root'], 'release', 'kdd27-trust', 'LICENSE')) else None
 PAPER_SOURCES = ('summary_hardened.json', 'summary_order.json', 'plm/summary_plm', 'plm/summary_family', 'disorder/summary_control', 'idr_labels/', 'plm/summary_mech_attribution_8M')
@@ -109,9 +109,13 @@ def main():
             shutil.copy(os.path.join(PC, 'disorder', f), os.path.join(tb, f))
     for f in ('summary_idr_labels_8M.csv', 'per_label_8M.csv'):
         shutil.copy(os.path.join(PC, 'idr_labels', f), os.path.join(tb, f))
+    for f in ('summary_aupr.csv', 'aupr_per_term.csv'):
+        shutil.copy(os.path.join(plm, f), os.path.join(tb, f))
+    shutil.copy(os.path.join(PC, 'table1.csv'), os.path.join(tb, 'table1.csv'))
     z = np.load(os.path.join(plm, 'attribution_example_8M.npz'))
     pd.DataFrame({'position': np.arange(1, len(str(z['seq'])) + 1), 'residue': list(str(z['seq'])), 'in_annotated_motif': z['inside'], 'contribution_annotated': z['c_orig'],
                   'residue_after_shuffle': list(str(z['shuf'])), 'contribution_after_shuffle': z['c_shuf']}).to_csv(os.path.join(tb, 'attribution_example_p04637.csv'), index=False)
+    pd.DataFrame({'region_length': z['all_len'].astype(int), 'attribution_auc_embedding': z['all_auc_emb'], 'attribution_auc_composition': z['all_auc_comp']}).to_csv(os.path.join(tb, 'attribution_auc_per_region_nls.csv'), index=False)
     nl = pd.read_csv(os.path.join(os.path.dirname(R), 'manuscript', 'ismb27', 'numbers_long.csv'))
     nl = nl[nl.source.apply(lambda s: any(s.startswith(p) or s == p for p in ('summary_hardened.json', 'summary_order.json', 'plm/summary_plm_', 'plm/summary_plm.json', 'plm/summary_family',
                                                                           'disorder/summary_control', 'idr_labels/', 'plm/summary_mech_attribution_8M')) and 'planted' not in s)]
@@ -129,7 +133,7 @@ def main():
     n_reg = len(keep)
     open(os.path.join(OUT, 'README.md'), 'w').write(f"""# idr-language-model-probes
 
-Code and result tables for the ISMB 2027 paper "What Protein Language Models Know About Disordered Regions That Composition Does Not".
+Code and result tables for the ISMB 2027 paper "Protein Language Models Carry Function Information in Human Disordered Regions Beyond Composition".
 
 The paper asks how much of the function class of a human intrinsically disordered region (IDR) can be read from composition, from hand-built order features and from the
 embeddings of protein language models (ESM-2 with 8, 35, 150 and 650 million parameters, and ProtT5-XL-UniRef50), with linear probes on {n_reg:,} regions and 379 Gene Ontology terms.
@@ -153,7 +157,9 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 
 | Paper | Table |
 |---|---|
+| Table 1 | `table1.csv` (every column), built by `code/scripts/ismb_table1.py` from the files below |
 | Table 1, hand-built features | `summary_hardened.json`, `summary_order.json`, `per_term_auc_length_composition_patterning.csv`, `per_term_auc_hand_built_features.csv` |
+| Table 1 and Figure 1c, AUPR | `summary_aupr.csv`, `aupr_per_term.csv` |
 | Table 1, language models and Figure 1b | `summary_plm.json`, `summary_plm_35M.json`, `summary_plm_150M.json`, `summary_plm_650M.json`, `summary_plm_prott5.json` (gain over composition and over the scrambled copy), per-term AUCs in `per_term_auc_*.csv` |
 | Random-initialization control | `summary_plm_8M-rand.json`, `per_term_auc_esm2_8M_random_init.csv` |
 | Figure 2 | `per_term_auc_prott5_xl.csv` |
@@ -161,7 +167,8 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 | Figure 3, adjustment for disorder scores and protein context | `summary_control*.csv` (rows `plm+disorder minus comp+disorder` and `comp+disorder minus comp`) |
 | Figure 4a, region-level labels | `per_label_8M.csv`, `summary_idr_labels_8M.csv` |
 | Figure 4b, motif tests | `summary_mech_attribution_8M.csv` |
-| Figure 5 | `attribution_example_p04637.csv` |
+| Figure 5a and 5b | `attribution_example_p04637.csv` |
+| Figure 5c | `attribution_auc_per_region_nls.csv` |
 | every number quoted in the text | `numbers_long.csv` (source file, entry, value) |
 
 ## Rebuilding
@@ -169,6 +176,7 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 1. Embeddings. `code/gaivi/embed.py` writes the mean-pooled last-layer embedding of every region and of one scrambled copy for each model. It needs a GPU for the 650M and ProtT5 models. The scripts read the files as `results/pilot_composition/plm/<model>_real.npz` and `<model>_scr.npz`.
    Model weights come from Hugging Face (`facebook/esm2_t6_8M_UR50D`, `esm2_t12_35M_UR50D`, `esm2_t30_150M_UR50D`, `esm2_t33_650M_UR50D`, `Rostlab/prot_t5_xl_half_uniref50-enc`). Set `ESM2_DIR` to the folder with the 35M and 150M checkpoints.
 2. Probes. `python code/scripts/pilot_composition_patterning.py --stage composition`, then `--stage hardened` and `--stage order`, then `python code/scripts/pilot_plm.py --stage probe`.
+   AUPR. `python code/scripts/ismb_aupr.py` repeats these probes for every feature set and stores the average precision of every term. `python code/scripts/ismb_table1.py` assembles Table 1 from the result files.
 3. Controls. `pilot_disorder_control.py --size <model>` (needs `disorder/meta_regions.csv`, rebuilt by `pilot_disorder_scores.py` from the proteome FASTA with metapredict), `pilot_family_holdout.py --size <model>` (needs `mmseqs`).
 4. Region-level labels and motif tests. `pilot_idr_labels.py`, `pilot_mech_attribution.py --size 8M`, `ismb_attribution_example.py`.
 5. Numbers and figures. `ismb_collect_numbers.py`, `figures_ismb27.py`.

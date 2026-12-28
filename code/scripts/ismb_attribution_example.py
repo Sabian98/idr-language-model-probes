@@ -59,14 +59,15 @@ def main(size='8M', lo=40, hi=120, seed=1):
     y = np.zeros(len(A), bool)
     y[list(iv)] = True
     emb_model = M.Embedder(PL.MODELS[size])
-    cand, clfs = [], {}
+    cand, clfs, allrec = [], {}, []
     for f, (tr, te) in enumerate(folds):
-        tf = [i for i in sorted(iv) if fold_of[i] == f and lo <= len(seqs[i]) <= hi]
+        tf = [i for i in sorted(iv) if fold_of[i] == f]
         if not tf:
             continue
         clf = make_pipeline(StandardScaler(), LogisticRegression(C=0.1, max_iter=2000)).fit(X[tr], y[tr])
         clfs[f] = clf
-        w_emb = (clf[1].coef_[0] / clf[0].scale_)[21:]
+        w = clf[1].coef_[0] / clf[0].scale_
+        w_aa, w_emb = w[:20], w[21:]
         for i, h in zip(tf, emb_model.residues([seqs[i] for i in tf])):
             L = len(seqs[i])
             inside = np.zeros(L, bool)
@@ -74,7 +75,11 @@ def main(size='8M', lo=40, hi=120, seed=1):
                 inside[a:b + 1] = True
             if inside.all() or not inside.any():
                 continue
-            cand.append((i, f, roc_auc_score(inside, h @ w_emb / L)))
+            a_emb = roc_auc_score(inside, h @ w_emb / L)
+            a_comp = roc_auc_score(inside, w_aa[np.array([AA.index(c) for c in seqs[i]])] / L)   # the probe's weight on the amino acid fractions, per residue
+            allrec.append((i, L, a_emb, a_comp))
+            if lo <= L <= hi:
+                cand.append((i, f, a_emb))
     aucs = np.array([c[2] for c in cand])
     print(f'{len(cand)} held-out NLS regions of {lo} to {hi} residues, attribution AUC median {np.median(aucs):.3f}, IQR {np.percentile(aucs, 25):.3f} to {np.percentile(aucs, 75):.3f}')
     i, f, auc = cand[int(np.argmin(np.abs(aucs - np.median(aucs))))]
@@ -94,7 +99,9 @@ def main(size='8M', lo=40, hi=120, seed=1):
     def logit(s, h):
         return float(clf.decision_function(np.hstack([M.comp_features(s), h.mean(0)])[None, :])[0])
 
-    np.savez(os.path.join(P.OUT, 'plm', f'attribution_example_{size}.npz'), seq=seq, shuf=shuf, inside=inside, a=a, b=b, c_orig=h0 @ w_emb / L, c_shuf=h1 @ w_emb / L,
+    allrec = np.array(allrec)
+    print(f'all held-out NLS regions {len(allrec)}: attribution AUC embedding mean {allrec[:, 2].mean():.3f}, composition mean {allrec[:, 3].mean():.3f}')
+    np.savez(os.path.join(P.OUT, 'plm', f'attribution_example_{size}.npz'), all_len=allrec[:, 1], all_auc_emb=allrec[:, 2], all_auc_comp=allrec[:, 3], seq=seq, shuf=shuf, inside=inside, a=a, b=b, c_orig=h0 @ w_emb / L, c_shuf=h1 @ w_emb / L,
              logit_orig=logit(seq, h0), logit_shuf=logit(shuf, h1), auc=auc, accession=A.accession.iloc[i], name=A.name.iloc[i])
     print('chosen region', A.name.iloc[i], A.accession.iloc[i], 'length', L, 'motif', seq[a:b + 1], '->', shuf[a:b + 1], f'attribution AUC {auc:.3f}',
           f'logit {logit(seq, h0):.2f} -> {logit(shuf, h1):.2f}')

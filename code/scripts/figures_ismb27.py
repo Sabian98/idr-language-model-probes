@@ -117,25 +117,85 @@ def gains():
     return rows
 
 
+def draw_design(ax):
+    """Panel a. One region goes through three feature routes into a linear probe per Gene Ontology term (coordinates in inches)."""
+    from matplotlib.colors import LinearSegmentedColormap
+    from matplotlib.patches import FancyBboxPatch
+    ax.set_xlim(0, 3.64)
+    ax.set_ylim(0, 2.82)
+    ax.set_aspect('equal')
+    ax.axis('off')
+    cls = {'K': MD, 'R': MD, 'D': ST, 'E': ST, 'S': DEC, 'T': DEC, 'N': DEC, 'Q': DEC, 'H': DEC, 'C': DEC, 'I': FIX, 'L': FIX, 'M': FIX, 'V': FIX,
+           'F': '#EBD58E', 'W': '#EBD58E', 'Y': '#EBD58E'}
+    plain = '#E6EFF6'                      # A, P and G
+    seq = 'KRALPNNTSSSPQPKKKPLD'
+    x0, y0, s = 0.30, 2.52, 0.108
+    for i, a in enumerate(seq):
+        ax.add_patch(FancyBboxPatch((x0 + i * s, y0), s * 0.9, s * 0.9, boxstyle='round,pad=0,rounding_size=0.02', fc=cls.get(a, plain), ec='white', lw=0.4))
+        ax.text(x0 + i * s + s * 0.45, y0 + s * 0.45, a, ha='center', va='center', fontsize=4.6, color=INK)
+    ax.text(x0, y0 + 0.17, 'Human IDR region', fontsize=6.4, fontweight='bold', color=INK, va='bottom')
+    ax.text(x0 + 1.18, y0 + 0.17, '20,718 regions, 379 Gene Ontology terms', fontsize=5.3, color=INK2, va='bottom')
+
+    def card(y, h, ec, title, sub, tx):
+        ax.add_patch(FancyBboxPatch((0.30, y), 2.25, h, boxstyle='round,pad=0,rounding_size=0.05', fc='white', ec=ec, lw=1.2))
+        ax.text(tx, y + h * 0.64, title, fontsize=6.2, fontweight='bold', color=INK, va='center')
+        ax.text(tx, y + h * 0.27, sub, fontsize=5.3, color=INK2, va='center', linespacing=1.2)
+
+    c1, c2, c3 = (1.78, 0.52), (1.10, 0.52), (0.28, 0.64)
+    card(c1[0], c1[1], MD_L, 'Composition', '20 residue fractions\nand log length', 1.28)
+    card(c2[0], c2[1], DEC_L, 'Hand-built order', 'patterning, dipeptides,\nruns, periodicity', 1.28)
+    card(c3[0], c3[1], FIX_L, 'Language model', 'ESM-2 (four sizes)\nand ProtT5-XL', 1.28)
+    # icon 1, the twenty residue fractions of the example sequence
+    aa = 'ACDEFGHIKLMNPQRSTVWY'
+    frac = np.array([seq.count(a) for a in aa], float) / len(seq)
+    for i, (a, f) in enumerate(zip(aa, frac)):
+        ax.add_patch(plt.Rectangle((0.40 + i * 0.039, c1[0] + 0.09), 0.031, max(f / frac.max() * 0.30, 0.012), fc=cls.get(a, plain), ec=MD_L, lw=0.3))
+    # icon 2, a pattern score matrix
+    cm = LinearSegmentedColormap.from_list('div', [MD, '#F7FAFC', ST])
+    rng = np.random.default_rng(4)
+    M = rng.normal(size=(6, 6))
+    M = (M + M.T) / 2
+    for i in range(6):
+        for j in range(6):
+            ax.add_patch(plt.Rectangle((0.42 + j * 0.073, c2[0] + 0.05 + (5 - i) * 0.073), 0.07, 0.07, fc=cm(0.5 + M[i, j] / 4), ec='white', lw=0.3))
+    # icon 3, an embedding of the real sequence and of a scrambled copy
+    cg = LinearSegmentedColormap.from_list('emb', ['#F2F9F8', FIX, FIX_L])
+    for k, (label, seedv) in enumerate((('real', 1), ('scrambled', 2))):
+        v = np.random.default_rng(seedv).random(10)
+        for i, val in enumerate(v):
+            ax.add_patch(plt.Rectangle((0.40 + i * 0.034, c3[0] + 0.39 - k * 0.24), 0.032, 0.16, fc=cg(val), ec='white', lw=0.3))
+        ax.text(0.40 + 10 * 0.034 + 0.04, c3[0] + 0.47 - k * 0.24, label, fontsize=4.8, color=INK2, va='center')
+    # the probe
+    px, py, pw, ph = 2.83, 0.90, 0.76, 0.86
+    ax.add_patch(FancyBboxPatch((px, py), pw, ph, boxstyle='round,pad=0,rounding_size=0.05', fc='white', ec=ST_L, lw=1.2))
+    ax.text(px + pw / 2, py + ph - 0.12, 'Linear probe', fontsize=6.2, fontweight='bold', color=INK, ha='center', va='center')
+    ix, iy, isz = px + 0.20, py + 0.28, 0.36
+    ax.plot([ix, ix, ix + isz], [iy + isz, iy, iy], color=INK2, lw=0.6)
+    ax.plot([ix, ix + isz], [iy, iy + isz], color=REF, lw=0.7, ls=(0, (2, 2)))
+    xs = np.array([0, 0.04, 0.12, 0.28, 0.55, 1.0])
+    ys = np.array([0, 0.35, 0.58, 0.76, 0.90, 1.0])
+    ax.plot(ix + xs * isz, iy + ys * isz, color=ST_L, lw=1.1)
+    ax.text(px + pw / 2, py + 0.10, 'one per term,\ngrouped folds', fontsize=5.0, color=INK2, ha='center', va='center', linespacing=1.15)
+    # flow
+    for y in (c1[0] + c1[1] / 2, c2[0] + c2[1] / 2, c3[0] + c3[1] / 2):
+        ax.plot([0.10, 0.28], [y, y], color=MD_L, lw=0.9)
+    ax.plot([0.10, 0.10], [c3[0] + c3[1] / 2, y0 + 0.049], color=MD_L, lw=0.9)
+    ax.plot([0.10, x0 - 0.02], [y0 + 0.049, y0 + 0.049], color=MD_L, lw=0.9)
+    for y in (c1[0] + c1[1] / 2, c2[0] + c2[1] / 2, c3[0] + c3[1] / 2):
+        ax.annotate('', xy=(0.30, y), xytext=(0.18, y), arrowprops=dict(arrowstyle='-|>', color=MD_L, lw=0.9, mutation_scale=6, shrinkA=0, shrinkB=0))
+    for (ya, yb) in ((c1[0] + c1[1] / 2, py + ph - 0.22), (c2[0] + c2[1] / 2, py + ph / 2), (c3[0] + c3[1] / 2, py + 0.22)):
+        ax.annotate('', xy=(px, yb), xytext=(2.55, ya), arrowprops=dict(arrowstyle='-|>', color=MD_L, lw=0.9, mutation_scale=6, shrinkA=0, shrinkB=0))
+    ax.text(1.82, 0.12, 'Output, gain in out-of-fold AUC over composition alone', fontsize=5.6, color=INK, ha='center', va='center')
+
+
 def fig_overview():
     fig = plt.figure(figsize=(W, 3.15))
     # panel a, design
-    axa = fig.add_axes([0.01, 0.06, 0.52, 0.84])
-    axa.set_xlim(0, 100)
-    axa.set_ylim(0, 100)
-    axa.axis('off')
-    letter(axa, 'a', dx=0.0, dy=1.0)
-    box(axa, 2, 36, 21, 28, 'Human IDR', '20,718 regions\n379 Gene\nOntology terms', MD_L, fs=6.2)
-    box(axa, 33, 74, 33, 17, 'Composition', '20 fractions, log length', MD_L, fs=6.2)
-    box(axa, 33, 44, 33, 17, 'Hand-built order', 'patterning, dipeptides,\nruns, periodicity', DEC_L, fs=6.2)
-    box(axa, 33, 12, 33, 17, 'Language model', 'ESM-2 or ProtT5, real and\nscrambled sequence', FIX_L, fs=6.2)
-    box(axa, 76, 36, 22, 28, 'Linear probe', 'one per term,\nfolds grouped by\nprotein cluster', ST_L, fs=6.2)
-    for y in (82.5, 52.5, 20.5):
-        arrow(axa, (24.5, 50), (31.8, y), MD_L)
-        arrow(axa, (67.5, y), (74.8, 50), MD_L)
-    axa.text(50, 1, 'Output: gain in out-of-fold AUC over composition alone', ha='center', va='center', fontsize=6.2, color=INK)
+    axa = fig.add_axes([0.0, 0.03, 0.47, 0.92])
+    draw_design(axa)
+    letter(axa, 'a', dx=0.0, dy=0.99)
     # panel b, gains
-    axb = fig.add_axes([0.725, 0.17, 0.265, 0.73])
+    axb = fig.add_axes([0.655, 0.17, 0.190, 0.73])
     rows = gains()
     y = np.array([11, 10, 9, 8, 7, 6, 4.2, 3.2, 2.2, 1.2, 0.2])
     col = {'hand': (DEC, DEC_L), 'esm': (FIX, FIX_L), 'prot': (ST, ST_L)}
@@ -148,7 +208,7 @@ def fig_overview():
     axb.set_yticks(y)
     axb.set_yticklabels([r[1] for r in rows], fontsize=6.4)
     axb.set_xlim(-0.04, 0.09)
-    axb.set_xlabel('Gain in AUC over composition')
+    axb.set_xlabel('Gain in AUC')
     axb.grid(axis='x', color=GRID, lw=0.5)
     axb.set_axisbelow(True)
     axb.tick_params(axis='y', length=0)
@@ -156,7 +216,26 @@ def fig_overview():
     axb.plot([], [], 'o', ms=4.6, mfc=MD, mec=MD_L, mew=0.9, label='Real sequence, 95 percent interval')
     axb.plot([], [], 'D', ms=3.6, mfc='white', mec=MD_L, mew=0.9, label='Scrambled copy')
     axb.legend(loc='lower right', bbox_to_anchor=(1.0, 1.0), ncol=2, handletextpad=0.3, columnspacing=0.8, borderaxespad=0.2, fontsize=5.8)
-    letter(axb, 'b', dx=-0.95, dy=1.07)
+    axb.legend(loc='lower right', bbox_to_anchor=(1.55, 1.0), ncol=2, handletextpad=0.3, columnspacing=0.8, borderaxespad=0.2, fontsize=5.8)
+    letter(axb, 'b', dx=-1.30, dy=1.07)
+    # panel c, the same gains for AUPR
+    axc = fig.add_axes([0.875, 0.17, 0.115, 0.73], sharey=axb)
+    ap = pd.read_csv(os.path.join(RES, 'plm', 'summary_aupr.csv')).set_index('feature_set')
+    keys = ['nard', 'dip8', 'dip20', 'patch', 'period', 'allord', 'esm2_8M', 'esm2_35M', 'esm2_150M', 'esm2_650M', 'prott5']
+    axc.axvline(0, color=REF, lw=1.0, zorder=0)
+    for yi, (grp, lab, *_), k in zip(y, rows, keys):
+        f, e = col[grp]
+        r = ap.loc[k]
+        axc.plot([r.gain_ci_lo, r.gain_ci_hi], [yi, yi], color=e, lw=1.3, solid_capstyle='round', zorder=2)
+        axc.plot(r.gain_over_composition, yi, 'o', ms=4.6, mfc=f, mec=e, mew=0.9, zorder=3)
+    axc.set_xlim(-0.01, 0.065)
+    axc.set_xticks([0, 0.03, 0.06])
+    axc.set_xlabel('Gain in AUPR')
+    axc.grid(axis='x', color=GRID, lw=0.5)
+    axc.set_axisbelow(True)
+    axc.tick_params(axis='y', length=0, labelleft=False)
+    axc.spines['left'].set_visible(False)
+    letter(axc, 'c', dx=-0.22, dy=1.07)
     save(fig, 'fig_overview')
 
 
@@ -238,9 +317,10 @@ def fig_terms(model='prott5', label='ProtT5-XL'):
     a = pd.read_csv(os.path.join(RES, 'plm', f'auc_plm_{model}.csv'))
     Y = np.load(os.path.join(RES, 'labels.npy')).astype(bool)
     assert Y.shape[1] == len(a), (Y.shape, len(a))
-    fig = plt.figure(figsize=(W, 3.0))
-    axa = fig.add_axes([0.06, 0.15, 0.29, 0.72])
+    fig = plt.figure(figsize=(W, 3.9))
     dom = {'Molecular function': (MD, MD_L), 'Cellular component': (FIX, FIX_L)}
+    # a, composition against embedding for every term
+    axa = fig.add_axes([0.07, 0.44, 0.27, 0.50])
     lim = (0.42, 0.95)
     axa.plot(lim, lim, color=REF, lw=1.0, zorder=0)
     for d, (f, e) in dom.items():
@@ -256,29 +336,50 @@ def fig_terms(model='prott5', label='ProtT5-XL'):
     n_above = int((a.auc_plm_last > a.auc_comp).sum())
     axa.text(0.97, 0.05, f'{n_above} of {len(a)} terms above the diagonal', transform=axa.transAxes, ha='right', va='bottom', fontsize=6.0, color=INK2)
     axa.legend(loc='upper left', fontsize=6.0, handletextpad=0.2, borderaxespad=0.2)
-    letter(axa, 'a', dx=-0.2, dy=1.03)
-    axb = fig.add_axes([0.665, 0.15, 0.325, 0.72])
+    letter(axa, 'a', dx=-0.24, dy=1.03)
+    # b, the gain of every term for the five models
+    axb = fig.add_axes([0.07, 0.09, 0.27, 0.20])
+    mods = (('8M', '', FIX, FIX_L), ('35M', '_35M', FIX, FIX_L), ('150M', '_150M', FIX, FIX_L), ('650M', '_650M', FIX, FIX_L), ('ProtT5', '_prott5', ST, ST_L))
+    axb.axhline(0, color=REF, lw=1.0, zorder=0)
+    for k, (nm, sfx, f, e) in enumerate(mods):
+        g = pd.read_csv(os.path.join(RES, 'plm', 'auc_plm.csv' if sfx == '' else f'auc_plm{sfx}.csv')).plm_last_gain.to_numpy()
+        vp = axb.violinplot(g, positions=[k], widths=0.8, showextrema=False)
+        for body in vp['bodies']:
+            body.set_facecolor(f)
+            body.set_edgecolor(e)
+            body.set_linewidth(0.8)
+            body.set_alpha(1.0)
+        axb.plot(k, np.median(g), 'o', ms=3.4, mfc='white', mec=e, mew=0.9, zorder=3)
+    axb.set_xticks(range(len(mods)))
+    axb.set_xticklabels([m[0] for m in mods], fontsize=6.0)
+    axb.set_ylabel('Gain in AUC')
+    axb.grid(axis='y', color=GRID, lw=0.5)
+    axb.set_axisbelow(True)
+    axb.tick_params(axis='x', length=0)
+    letter(axb, 'b', dx=-0.24, dy=1.06)
+    # c, the ten largest gains
+    axc = fig.add_axes([0.665, 0.09, 0.325, 0.85])
     top = nonredundant_top(a, Y)
     y = np.arange(len(top))[::-1]
-    axb.axvline(0.5, color=REF, lw=1.0, zorder=0)
-    for yi, j in zip(y, top):
-        r = a.loc[j]
+    axc.axvline(0.5, color=REF, lw=1.0, zorder=0)
+    for yi, jj in zip(y, top):
+        r = a.loc[jj]
         f, e = dom[r.domain]
-        axb.plot([r.auc_comp, r.auc_plm_last], [yi, yi], color=e, lw=1.3, zorder=2)
-        axb.plot(r.auc_comp, yi, 'o', ms=4.4, mfc='white', mec=e, mew=0.9, zorder=3)
-        axb.plot(r.auc_plm_last, yi, 'o', ms=4.6, mfc=f, mec=e, mew=0.9, zorder=3)
-    axb.set_yticks(y)
-    axb.set_yticklabels([f'{a.loc[j, "name"][0].upper() + a.loc[j, "name"][1:]} ({int(a.loc[j, "n_regions"]):,})' for j in top], fontsize=6.0)
-    axb.set_xlim(0.42, 0.95)
-    axb.set_xlabel('AUC')
-    axb.plot([], [], 'o', ms=4.4, mfc='white', mec=MD_L, mew=0.9, label='Composition alone')
-    axb.plot([], [], 'o', ms=4.6, mfc=MD, mec=MD_L, mew=0.9, label='With embedding')
-    axb.legend(loc='lower right', bbox_to_anchor=(1.0, 1.0), ncol=2, handletextpad=0.2, columnspacing=1.0, borderaxespad=0.2, fontsize=6.0)
-    axb.grid(axis='x', color=GRID, lw=0.5)
-    axb.set_axisbelow(True)
-    axb.tick_params(axis='y', length=0)
-    axb.spines['left'].set_visible(False)
-    letter(axb, 'b', dx=-0.98, dy=1.03)
+        axc.plot([r.auc_comp, r.auc_plm_last], [yi, yi], color=e, lw=1.3, zorder=2)
+        axc.plot(r.auc_comp, yi, 'o', ms=4.4, mfc='white', mec=e, mew=0.9, zorder=3)
+        axc.plot(r.auc_plm_last, yi, 'o', ms=4.6, mfc=f, mec=e, mew=0.9, zorder=3)
+    axc.set_yticks(y)
+    axc.set_yticklabels([f'{a.loc[jj, "name"][0].upper() + a.loc[jj, "name"][1:]} ({int(a.loc[jj, "n_regions"]):,})' for jj in top], fontsize=6.0)
+    axc.set_xlim(0.42, 0.95)
+    axc.set_xlabel('AUC')
+    axc.plot([], [], 'o', ms=4.4, mfc='white', mec=MD_L, mew=0.9, label='Composition alone')
+    axc.plot([], [], 'o', ms=4.6, mfc=MD, mec=MD_L, mew=0.9, label='With embedding')
+    axc.legend(loc='lower right', bbox_to_anchor=(1.0, 1.0), ncol=2, handletextpad=0.2, columnspacing=1.0, borderaxespad=0.2, fontsize=6.0)
+    axc.grid(axis='x', color=GRID, lw=0.5)
+    axc.set_axisbelow(True)
+    axc.tick_params(axis='y', length=0)
+    axc.spines['left'].set_visible(False)
+    letter(axc, 'c', dx=-0.98, dy=1.02)
     save(fig, 'fig_terms')
 
 
@@ -287,13 +388,14 @@ def fig_example(size='8M'):
     seq, shuf, inside = str(z['seq']), str(z['shuf']), z['inside']
     a, b = int(z['a']), int(z['b'])
     L = len(seq)
-    fig, axes = plt.subplots(2, 1, figsize=(W, 2.7), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.085, right=0.99, top=0.9, bottom=0.14, hspace=0.38)
+    fig = plt.figure(figsize=(W, 2.7))
+    ax0 = fig.add_axes([0.075, 0.585, 0.585, 0.30])
+    ax1 = fig.add_axes([0.075, 0.14, 0.585, 0.30], sharex=ax0, sharey=ax0)
     ymax = max(np.abs(z['c_orig']).max(), np.abs(z['c_shuf']).max()) * 1.35
     ymin = min(0.0, z['c_orig'].min(), z['c_shuf'].min()) * 1.2
     x = np.arange(1, L + 1)
-    for ax, c, s, lg, ttl, ch in ((axes[0], z['c_orig'], seq, float(z['logit_orig']), 'Annotated sequence', 'a'),
-                                  (axes[1], z['c_shuf'], shuf, float(z['logit_shuf']), 'Motif residues shuffled in place', 'b')):
+    for ax, c, s, lg, ttl, ch in ((ax0, z['c_orig'], seq, float(z['logit_orig']), 'Annotated sequence', 'a'),
+                                  (ax1, z['c_shuf'], shuf, float(z['logit_shuf']), 'Motif residues shuffled in place', 'b')):
         i = 0
         while i < L:                                    # shade the annotated motif
             if inside[i]:
@@ -308,13 +410,33 @@ def fig_example(size='8M'):
         ax.axhline(0, color=INK2, lw=0.5)
         ax.set_ylim(ymin, ymax)
         ax.set_title(f'{ttl}. Probe logit {lg:.2f}'.replace('-', '\u2212'), fontsize=7)
-        ax.text((a + b + 2) / 2, ymax * 0.97, s[a:b + 1], ha='center', va='top', fontsize=6.4, fontweight='bold', color=INK)
+        ax.text((a + b + 2) / 2, ymax * 0.97, s[a:b + 1], ha='center', va='top', fontsize=6.0, fontweight='bold', color=INK)
         ax.grid(axis='y', color=GRID, lw=0.5)
         ax.set_axisbelow(True)
         ax.set_ylabel('Contribution to logit')
-        letter(ax, ch, dx=-0.075, dy=1.05)
-    axes[1].set_xlabel(f'Residue position in the region (UniProt {str(z["accession"])}, {L} residues)')
-    axes[1].set_xlim(0, L + 1)
+        letter(ax, ch, dx=-0.11, dy=1.05)
+    ax0.tick_params(labelbottom=False)
+    ax1.set_xlabel(f'Residue position (UniProt {str(z["accession"])}, {L} residues)')
+    ax1.set_xlim(0, L + 1)
+    # c, attribution AUC over all held-out nuclear localization signal regions
+    axc = fig.add_axes([0.76, 0.14, 0.225, 0.745])
+    bins = np.linspace(0, 1, 21)
+    emb, comp = z['all_auc_emb'], z['all_auc_comp']
+    axc.axvline(0.5, color=REF, lw=1.0, zorder=0)
+    axc.hist(emb, bins=bins, color=FIX, ec=FIX_L, lw=0.5, label=f'Embedding weights, mean {emb.mean():.2f}', zorder=2)
+    axc.hist(comp, bins=bins, histtype='step', color=DEC_L, lw=1.5, label=f'Composition weights, mean {comp.mean():.2f}', zorder=3)
+    ex = float(z['auc'])
+    top = axc.get_ylim()[1] * 1.12
+    axc.set_ylim(0, top)
+    axc.axvline(ex, ymax=0.93, color=ST_L, lw=1.1, ls=(0, (3, 2)), zorder=4)
+    axc.text(ex, top * 0.945, 'Region in a and b', ha='center', va='bottom', fontsize=5.6, color=INK)
+    axc.set_xlabel('Attribution AUC of the motif residues')
+    axc.set_ylabel(f'Regions (n = {len(emb)})')
+    axc.set_xlim(0, 1)
+    axc.legend(loc='lower right', bbox_to_anchor=(1.02, 1.0), fontsize=5.6, handlelength=1.0, handletextpad=0.3, borderaxespad=0.2)
+    axc.grid(axis='y', color=GRID, lw=0.5)
+    axc.set_axisbelow(True)
+    letter(axc, 'c', dx=-0.28, dy=1.05)
     save(fig, 'fig_example')
 
 
@@ -355,10 +477,149 @@ def fig_controls():
     save(fig, 'fig_controls')
 
 
+def nonredundant_by(a, Y, col, k, max_jaccard=0.5):
+    """Terms ranked by a column, skipping a term that shares more than half of its regions with a better-ranked term already kept."""
+    kept = []
+    for jj in a.sort_values(col, ascending=False).index:
+        yj = Y[:, jj]
+        if all((Y[:, q] & yj).sum() / max((Y[:, q] | yj).sum(), 1) < max_jaccard for q in kept):
+            kept.append(jj)
+        if len(kept) == k:
+            break
+    return kept
+
+
+def fig_function():
+    """Performance of composition and the ProtT5 embedding per term, in the manner of the protein-level GO prediction analysis of the IDR-ome map."""
+    FM = os.path.join(RES, 'plm', 'function_map')
+    R = pd.read_csv(os.path.join(FM, 'terms_function_map.csv'))
+    roc = np.load(os.path.join(FM, 'roc_selected.npz'))
+    fig = plt.figure(figsize=(W, 5.2))
+    # a, AUC against precision at a false positive rate of 1 percent
+    axa = fig.add_axes([0.07, 0.56, 0.36, 0.38])
+    axa.axhline(0.7, color=REF, lw=1.0, ls=(0, (3, 2)), zorder=0)
+    axa.axvline(0.35, color=REF, lw=1.0, ls=(0, (3, 2)), zorder=0)
+    for nm, f, e, lab in (('comp', MD, MD_L, 'Composition'), ('prott5', ST, ST_L, 'ProtT5-XL embedding')):
+        n = int(R[f'reliable_{nm}'].sum())
+        ok = R[f'reliable_{nm}']
+        axa.scatter(R[f'ppv_{nm}'][~ok], R[f'auc_{nm}'][~ok], s=8, fc=f, ec=e, lw=0.4, alpha=0.55, zorder=2)
+        axa.scatter(R[f'ppv_{nm}'][ok], R[f'auc_{nm}'][ok], s=11, fc=f, ec=e, lw=0.6, alpha=1.0, zorder=3, label=f'{lab}, {n} of {len(R)} terms reliable')
+    axa.set_xlabel('PPV at the threshold balancing sensitivity and specificity')
+    axa.set_ylabel('AUC')
+    axa.grid(color=GRID, lw=0.5)
+    axa.set_axisbelow(True)
+    axa.legend(loc='upper left', bbox_to_anchor=(0.0, 1.22), fontsize=5.8, handletextpad=0.2, borderaxespad=0.0, markerscale=1.0)
+    letter(axa, 'a', dx=-0.2, dy=1.17)
+    # b, receiver operating characteristic curves of five terms chosen by percentiles of the ProtT5 AUC
+    axb = fig.add_axes([0.56, 0.56, 0.20, 0.38])
+    terms = [int(x) for x in roc['terms']]
+    from matplotlib.colors import LinearSegmentedColormap, to_rgb
+    ramp = LinearSegmentedColormap.from_list('bg', ['#5E9FDD', '#55B8A4', '#A9D26E'])
+    axb.plot([0, 1], [0, 1], color=REF, lw=0.9, zorder=0)
+    handles = []
+    for k, jj in enumerate(terms):
+        c = ramp(k / max(len(terms) - 1, 1))
+        ec = tuple(0.75 * v for v in to_rgb(c))
+        axb.plot(roc[f'{jj}_comp_fpr'], roc[f'{jj}_comp_tpr'], color=ec, lw=0.9, ls=(0, (2, 1.5)), zorder=2)
+        h, = axb.plot(roc[f'{jj}_prott5_fpr'], roc[f'{jj}_prott5_tpr'], color=ec, lw=1.4, zorder=3)
+        handles.append((h, f'{R.name.iloc[jj][0].upper() + R.name.iloc[jj][1:]}, {R.auc_prott5.iloc[jj]:.2f}'))
+    axb.set_xlabel('False positive rate')
+    axb.set_ylabel('True positive rate')
+    axb.set_aspect('equal')
+    axb.grid(color=GRID, lw=0.5)
+    axb.set_axisbelow(True)
+    axb.plot([], [], color=INK2, lw=1.4, label='ProtT5-XL embedding')
+    axb.plot([], [], color=INK2, lw=0.9, ls=(0, (2, 1.5)), label='Composition')
+    axb.legend(loc='lower right', fontsize=5.4, handlelength=1.8, handletextpad=0.3, borderaxespad=0.2)
+    leg = fig.legend([h for h, _ in handles], [s for _, s in handles], loc='center left', bbox_to_anchor=(0.775, 0.75), fontsize=5.4, handlelength=1.2, handletextpad=0.4, labelspacing=0.55,
+                     title='Term and ProtT5 AUC', title_fontsize=5.6)
+    leg._legend_box.align = 'left'
+    letter(axb, 'b', dx=-0.34, dy=1.04)
+    # c, regions above the threshold at a false positive rate of 1 percent, known when the protein carries the term and new otherwise
+    axc = fig.add_axes([0.07, 0.09, 0.90, 0.30])
+    rel = R[R.reliable_prott5].copy()
+    rel['total'] = rel.known_prott5 + rel.new_prott5
+    rel = rel.sort_values('total', ascending=False).reset_index(drop=True)
+    x = np.arange(len(rel))
+    axc.bar(x, rel.known_prott5, width=0.85, color=MD, edgecolor=MD_L, lw=0.3, label='Known, the protein carries the term', zorder=2)
+    axc.bar(x, rel.new_prott5, width=0.85, bottom=rel.known_prott5, color=ST, edgecolor=ST_L, lw=0.3, label='New, the protein does not carry the term', zorder=2)
+    axc.set_xlim(-1, len(rel))
+    axc.set_xlabel(f'The {len(rel)} terms that are reliable for the ProtT5-XL embedding, ranked by predicted regions')
+    axc.set_ylabel('Regions above the threshold')
+    axc.grid(axis='y', color=GRID, lw=0.5)
+    axc.set_axisbelow(True)
+    axc.tick_params(axis='x', length=0, labelbottom=False)
+    axc.legend(loc='upper right', fontsize=5.8, handlelength=1.0, borderaxespad=0.2)
+    letter(axc, 'c', dx=-0.075, dy=1.04)
+    save(fig, 'fig_function')
+
+
+def fig_signatures(k=30):
+    """Composition coefficients of the terms with the best composition AUC, grouped by residue type."""
+    from scipy.cluster.hierarchy import leaves_list, linkage
+    from matplotlib.colors import LinearSegmentedColormap
+    FM = os.path.join(RES, 'plm', 'function_map')
+    R = pd.read_csv(os.path.join(FM, 'terms_function_map.csv'))
+    C = pd.read_csv(os.path.join(FM, 'composition_coefficients.csv'))
+    Y = np.load(os.path.join(RES, 'labels.npy')).astype(bool)
+    top = nonredundant_by(R, Y, 'auc_comp', k)
+    groups = (('Positive', 'KRH'), ('Negative', 'DE'), ('Polar', 'STNQC'), ('Small', 'GAP'), ('Aliphatic', 'ILMV'), ('Aromatic', 'FWY'))
+    cols = [a for _, g in groups for a in g]
+    M = C.loc[top, cols].to_numpy()
+    order = leaves_list(linkage(M, method='average', metric='correlation'))
+    M = M[order]
+    names = [R.name.iloc[top[i]] for i in order]
+    names = [n[0].upper() + n[1:] for n in names]
+    ac = R.auc_comp.iloc[[top[i] for i in order]].to_numpy()
+    ap = R.auc_prott5.iloc[[top[i] for i in order]].to_numpy()
+    fig = plt.figure(figsize=(W, 5.0))
+    ax = fig.add_axes([0.40, 0.07, 0.42, 0.79])
+    cm = LinearSegmentedColormap.from_list('div', [MD_L, MD, '#F7FAFC', ST, ST_L])
+    vmax = np.percentile(np.abs(M), 97)
+    im = ax.imshow(M, aspect='auto', cmap=cm, vmin=-vmax, vmax=vmax, interpolation='nearest')
+    ax.set_xticks(range(len(cols)))
+    ax.set_xticklabels(cols, fontsize=6.0)
+    ax.set_yticks(range(len(names)))
+    ax.set_yticklabels(names, fontsize=5.6)
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    pos = 0
+    for gname, g in groups:
+        ax.text(pos + len(g) / 2 - 0.5, -1.2, gname, ha='center', va='bottom', fontsize=5.6, color=INK)
+        pos += len(g)
+        if pos < len(cols):
+            ax.axvline(pos - 0.5, color='white', lw=1.6)
+    cax = fig.add_axes([0.40, 0.935, 0.42, 0.016])
+    cb = fig.colorbar(im, cax=cax, orientation='horizontal')
+    cb.set_label('Coefficient of the composition probe, per standard deviation of the residue fraction', fontsize=5.8)
+    cb.ax.tick_params(labelsize=5.4, length=2)
+    cb.outline.set_visible(False)
+    axr = fig.add_axes([0.84, 0.07, 0.14, 0.79], sharey=ax)
+    y = np.arange(len(names))
+    for yi, a, b in zip(y, ac, ap):
+        axr.plot([a, b], [yi, yi], color=ST_L, lw=1.0, zorder=2)
+    axr.plot(ac, y, 'o', ms=3.6, mfc='white', mec=MD_L, mew=0.8, zorder=3, label='Composition')
+    axr.plot(ap, y, 'o', ms=3.8, mfc=ST, mec=ST_L, mew=0.8, zorder=3, label='ProtT5-XL')
+    axr.axvline(0.7, color=REF, lw=0.9, ls=(0, (3, 2)), zorder=0)
+    axr.set_xlim(0.55, 0.95)
+    axr.set_xlabel('AUC', fontsize=6.4)
+    axr.tick_params(axis='y', length=0, labelleft=False)
+    axr.tick_params(axis='x', labelsize=5.6)
+    axr.grid(axis='x', color=GRID, lw=0.5)
+    axr.set_axisbelow(True)
+    axr.legend(loc='lower right', bbox_to_anchor=(1.0, 1.0), ncol=1, fontsize=5.4, handletextpad=0.2, borderaxespad=0.2)
+    letter(ax, 'a', dx=-1.02, dy=1.07)
+    save(fig, 'fig_signatures')
+
+
 if __name__ == '__main__':
     fig_overview()
     fig_terms()
     fig_controls()
+    if os.path.exists(os.path.join(RES, 'plm', 'function_map', 'composition_coefficients.csv')):
+        fig_function()
+        fig_signatures()
     fig_regions()
     if os.path.exists(os.path.join(RES, 'plm', 'attribution_example_8M.npz')):
         fig_example()
