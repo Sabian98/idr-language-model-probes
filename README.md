@@ -31,6 +31,7 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 | Table 1 and Figure 1b and 1c | the files above and `summary_aupr.csv`, `aupr_per_term.csv` |
 | Table 1 and Figure 1, known motifs and repeats | `summary_motifs.csv`, `motif_per_term.csv` (counts of the motif patterns of the cited functional map, whose list is not redistributed) |
 | Random-initialization control | `summary_plm_8M-rand.json`, `per_term_auc_esm2_8M_random_init.csv` |
+| Protein context alone (Results, Figure 5d and Table S13 of the journal version) | `summary_context_alone.csv` (median AUC with a bootstrap interval for region length, composition, three protein-level numbers, region disorder scores, protein context and their combinations with composition and the ESM-2 150M embedding), per-term AUCs in `auc_context_alone.csv` |
 | Readout by shallow and deep networks (Results and Figure 1f) | `summary_deep.csv`, `summary_deep.json` (gain over composition, over the same network on composition alone, over the scrambled copy and over random weights, with bootstrap intervals), per-term AUCs in `per_term_auc_networks.csv` |
 | Figure 2, composition signatures | `composition_coefficients.csv`, `terms_function_map.csv` (AUCs of composition and ProtT5) |
 | Figure 3, per-term gains | `per_term_auc_*.csv` |
@@ -53,7 +54,8 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 3. Controls. `ismb_length_cutoff.py --size <model>` repeats the 150M and ProtT5 comparison within regions of at least 40 residues. `pilot_disorder_control.py --size <model>` (needs `disorder/meta_regions.csv`, rebuilt by `pilot_disorder_scores.py` from the proteome FASTA with metapredict), `pilot_family_holdout.py --size <model>` (needs `mmseqs`).
 4. Region-level labels and motif tests. `pilot_idr_labels.py`, `pilot_mech_attribution.py --size 8M`, `ismb_attribution_example.py`.
 5. Networks. `python code/scripts/plm_deep_stage_data.py` rewrites the inputs of the GPU job in `code/gaivi_deep/data/`. After the job (see `code/gaivi_deep/README.md`), `python code/scripts/plm_deep_analysis.py` computes the gains from the out-of-fold scores, which are not shipped (about 1.3 GB).
-6. Numbers and figures. `ismb_collect_numbers.py`, `figures_ismb27.py`.
+6. Protein context alone. `python code/scripts/ismb_context_alone.py` fits probes on the protein-level numbers and on their combinations with composition and the ESM-2 150M embedding (needs `disorder/meta_regions.csv` and the 150M embedding file).
+7. Numbers and figures. `ismb_collect_numbers.py`, `figures_ismb27.py`.
 
 Check. Rebuilding the composition baseline from the shipped inputs gives a median AUC of 0.6045 over the 379 terms, as in `summary_hardened.json`, and the per-term AUCs agree with `per_term_auc_length_composition_patterning.csv` to within 0.002 for 368 of 379 terms (at most 0.007), the rest being numerical noise of the solver.
 
