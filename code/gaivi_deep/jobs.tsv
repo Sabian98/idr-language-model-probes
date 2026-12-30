@@ -1,0 +1,7 @@
+esm2_8M	esm	real	-	esm2_t6_8M_UR50D	fp32
+esm2_8M	esm	scr	-	esm2_t6_8M_UR50D	fp32
+esm2_8M_randinit	esm	real	0	esm2_t6_8M_UR50D	fp32
+esm2_8M_randinit	esm	scr	0	esm2_t6_8M_UR50D	fp32
+esm2_150M	esm	real	-	esm2_t30_150M_UR50D	fp16
+esm2_150M	esm	scr	-	esm2_t30_150M_UR50D	fp16
+none	-	-	-	-	-

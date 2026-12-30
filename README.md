@@ -1,9 +1,9 @@
 # idr-language-model-probes
 
-Code and result tables for the ISMB 2027 paper "Protein Language Models Carry Function Information in Human Disordered Regions Beyond Composition".
+Code and result tables for the paper "Protein Language Models Carry Functional Information in Human Disordered Regions Beyond Composition".
 
 The paper asks how much of the function class of a human intrinsically disordered region (IDR) can be read from composition, from hand-built order features and from the
-embeddings of protein language models (ESM-2 with 8, 35, 150 and 650 million parameters, and ProtT5-XL-UniRef50), with linear probes on 20,718 regions and 379 Gene Ontology terms.
+embeddings of protein language models (ESM-2 with 8, 35, 150 and 650 million parameters, and ProtT5-XL-UniRef50), with linear probes, and with shallow and deep networks on the per-residue embeddings, on 20,718 regions and 379 Gene Ontology terms.
 
 Code is released under the MIT license (see `LICENSE`). The tables are derived from public sequences and annotations (UniProt and the Gene Ontology, CC BY 4.0).
 
@@ -12,12 +12,13 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 | Folder | What it holds |
 |---|---|
 | `tables/` | every result table behind the paper (see the map below) |
-| `figures/` | the vector files of the figures |
+| `figures/` | the vector files of the figures, and `fig_*_ext.pdf`, the lower panels of the journal version (Figure 1d to 1f among them) |
 | `results/pilot_composition/` | inputs in the layout the scripts expect: `regions.csv` (region name, UniProt accession, log length, sequence), `labels.npy` (regions x 379 Gene Ontology terms, propagated), `terms.csv`, `protein_clusters.csv` (MMseqs2 clusters at 30 percent identity), `disorder/meta_regions.csv` (metapredict summaries) |
 | `results/kdd27/regions/regions.tsv` | start, end and protein length of every region (the folder name is historical) |
 | `external/` | the UniProt feature and protein-family tables used for the region-level labels and the family holdout, with their source notes |
 | `code/scripts/` | the analysis scripts as used. Run them from the repository root, for example `python code/scripts/pilot_plm.py --stage probe` |
 | `code/gaivi/` | the GPU job that embeds the sequences with every model |
+| `code/gaivi_deep/` | the GPU job that trains shallow and deep networks on per-residue embeddings (see its `README.md`) |
 | `code/configs/paths.yaml` | relative paths, so the scripts find `results/` and `external/` |
 
 ## Map from the paper to the tables
@@ -30,6 +31,7 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
 | Table 1 and Figure 1b and 1c | the files above and `summary_aupr.csv`, `aupr_per_term.csv` |
 | Table 1 and Figure 1, known motifs and repeats | `summary_motifs.csv`, `motif_per_term.csv` (counts of the motif patterns of the cited functional map, whose list is not redistributed) |
 | Random-initialization control | `summary_plm_8M-rand.json`, `per_term_auc_esm2_8M_random_init.csv` |
+| Readout by shallow and deep networks (Results and Figure 1f) | `summary_deep.csv`, `summary_deep.json` (gain over composition, over the same network on composition alone, over the scrambled copy and over random weights, with bootstrap intervals), per-term AUCs in `per_term_auc_networks.csv` |
 | Figure 2, composition signatures | `composition_coefficients.csv`, `terms_function_map.csv` (AUCs of composition and ProtT5) |
 | Figure 3, per-term gains | `per_term_auc_*.csv` |
 | Figure 4, reliability, ROC curves, known and new regions | `terms_function_map.csv` (AUC, PPV, known and new counts per term), `roc_selected_terms.csv` |
@@ -50,7 +52,8 @@ Code is released under the MIT license (see `LICENSE`). The tables are derived f
    Atlas check. `python code/scripts/ismb_hpa_check.py --hpa <path to subcellular_location.tsv>` needs the subcellular location file of https://www.proteinatlas.org/download/tsv/subcellular_location.tsv.zip, which is not shipped here.
 3. Controls. `ismb_length_cutoff.py --size <model>` repeats the 150M and ProtT5 comparison within regions of at least 40 residues. `pilot_disorder_control.py --size <model>` (needs `disorder/meta_regions.csv`, rebuilt by `pilot_disorder_scores.py` from the proteome FASTA with metapredict), `pilot_family_holdout.py --size <model>` (needs `mmseqs`).
 4. Region-level labels and motif tests. `pilot_idr_labels.py`, `pilot_mech_attribution.py --size 8M`, `ismb_attribution_example.py`.
-5. Numbers and figures. `ismb_collect_numbers.py`, `figures_ismb27.py`.
+5. Networks. `python code/scripts/plm_deep_stage_data.py` rewrites the inputs of the GPU job in `code/gaivi_deep/data/`. After the job (see `code/gaivi_deep/README.md`), `python code/scripts/plm_deep_analysis.py` computes the gains from the out-of-fold scores, which are not shipped (about 1.3 GB).
+6. Numbers and figures. `ismb_collect_numbers.py`, `figures_ismb27.py`.
 
 Check. Rebuilding the composition baseline from the shipped inputs gives a median AUC of 0.6045 over the 379 terms, as in `summary_hardened.json`, and the per-term AUCs agree with `per_term_auc_length_composition_patterning.csv` to within 0.002 for 368 of 379 terms (at most 0.007), the rest being numerical noise of the solver.
 

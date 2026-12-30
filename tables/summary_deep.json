@@ -1,0 +1,178 @@
+[
+ {
+  "comparison": "over_logit_comp",
+  "probe": "shallow",
+  "model": "esm2_8M",
+  "gain": 0.051112948154690696,
+  "ci_lo": 0.04576000127491217,
+  "ci_hi": 0.05485864109076144,
+  "terms_ci_above_zero": 294,
+  "terms_auc_ge_0.7": 99,
+  "mean_auc": 0.6634931009674122
+ },
+ {
+  "comparison": "over_same_comp_net",
+  "probe": "shallow",
+  "model": "esm2_8M",
+  "gain": 0.03316186969072378,
+  "ci_lo": 0.029532756140392552,
+  "ci_hi": 0.03607954473248212,
+  "terms_ci_above_zero": 268,
+  "terms_auc_ge_0.7": 99,
+  "mean_auc": 0.6634931009674122
+ },
+ {
+  "comparison": "over_scrambled",
+  "probe": "shallow",
+  "model": "esm2_8M",
+  "gain": 0.040023642437609905,
+  "ci_lo": 0.03609975305472951,
+  "ci_hi": 0.04399552774307155,
+  "terms_ci_above_zero": 328,
+  "terms_auc_ge_0.7": 99,
+  "mean_auc": 0.6634931009674122
+ },
+ {
+  "comparison": "over_random_weights",
+  "probe": "shallow",
+  "model": "esm2_8M",
+  "gain": 0.044948812109411075,
+  "ci_lo": 0.04119144173072834,
+  "ci_hi": 0.047898396024150705,
+  "terms_ci_above_zero": 331,
+  "terms_auc_ge_0.7": 99,
+  "mean_auc": 0.6634931009674122
+ },
+ {
+  "comparison": "over_logit_comp",
+  "probe": "deep",
+  "model": "esm2_8M",
+  "gain": 0.06326692765902392,
+  "ci_lo": 0.05710108293375558,
+  "ci_hi": 0.06956453098006603,
+  "terms_ci_above_zero": 328,
+  "terms_auc_ge_0.7": 119,
+  "mean_auc": 0.6756470804717454
+ },
+ {
+  "comparison": "over_same_comp_net",
+  "probe": "deep",
+  "model": "esm2_8M",
+  "gain": 0.037224739785283234,
+  "ci_lo": 0.03192575447200072,
+  "ci_hi": 0.04160967011517861,
+  "terms_ci_above_zero": 289,
+  "terms_auc_ge_0.7": 119,
+  "mean_auc": 0.6756470804717454
+ },
+ {
+  "comparison": "over_scrambled",
+  "probe": "deep",
+  "model": "esm2_8M",
+  "gain": 0.038635155366222786,
+  "ci_lo": 0.034228582116512835,
+  "ci_hi": 0.042829504014261825,
+  "terms_ci_above_zero": 303,
+  "terms_auc_ge_0.7": 119,
+  "mean_auc": 0.6756470804717454
+ },
+ {
+  "comparison": "over_random_weights",
+  "probe": "deep",
+  "model": "esm2_8M",
+  "gain": 0.038268408480148244,
+  "ci_lo": 0.03406608113124367,
+  "ci_hi": 0.04158886487457317,
+  "terms_ci_above_zero": 308,
+  "terms_auc_ge_0.7": 119,
+  "mean_auc": 0.6756470804717454
+ },
+ {
+  "comparison": "deep_minus_shallow",
+  "probe": "deep-shallow",
+  "model": "esm2_8M",
+  "gain": 0.012153979504333218,
+  "ci_lo": 0.009195480221506907,
+  "ci_hi": 0.015145869241640315,
+  "terms_ci_above_zero": 138,
+  "terms_auc_ge_0.7": 119,
+  "mean_auc": 0.6756470804717454
+ },
+ {
+  "comparison": "over_logit_comp",
+  "probe": "shallow",
+  "model": "esm2_150M",
+  "gain": 0.06693547620571792,
+  "ci_lo": 0.06031856470650213,
+  "ci_hi": 0.07202258863265762,
+  "terms_ci_above_zero": 320,
+  "terms_auc_ge_0.7": 125,
+  "mean_auc": 0.6793156290184394
+ },
+ {
+  "comparison": "over_same_comp_net",
+  "probe": "shallow",
+  "model": "esm2_150M",
+  "gain": 0.04898439774175102,
+  "ci_lo": 0.04394719258600758,
+  "ci_hi": 0.05280968513032286,
+  "terms_ci_above_zero": 306,
+  "terms_auc_ge_0.7": 125,
+  "mean_auc": 0.6793156290184394
+ },
+ {
+  "comparison": "over_scrambled",
+  "probe": "shallow",
+  "model": "esm2_150M",
+  "gain": 0.06202906610945916,
+  "ci_lo": 0.05695405215934218,
+  "ci_hi": 0.06586493608866158,
+  "terms_ci_above_zero": 350,
+  "terms_auc_ge_0.7": 125,
+  "mean_auc": 0.6793156290184394
+ },
+ {
+  "comparison": "over_logit_comp",
+  "probe": "deep",
+  "model": "esm2_150M",
+  "gain": 0.07573681937883302,
+  "ci_lo": 0.06921765969492251,
+  "ci_hi": 0.08120734691269957,
+  "terms_ci_above_zero": 332,
+  "terms_auc_ge_0.7": 143,
+  "mean_auc": 0.6881169721915545
+ },
+ {
+  "comparison": "over_same_comp_net",
+  "probe": "deep",
+  "model": "esm2_150M",
+  "gain": 0.04969463150509235,
+  "ci_lo": 0.044203691670898326,
+  "ci_hi": 0.05372918497048051,
+  "terms_ci_above_zero": 304,
+  "terms_auc_ge_0.7": 143,
+  "mean_auc": 0.6881169721915545
+ },
+ {
+  "comparison": "over_scrambled",
+  "probe": "deep",
+  "model": "esm2_150M",
+  "gain": 0.05676658531893323,
+  "ci_lo": 0.052456374860441655,
+  "ci_hi": 0.06037512772788613,
+  "terms_ci_above_zero": 346,
+  "terms_auc_ge_0.7": 143,
+  "mean_auc": 0.6881169721915545
+ },
+ {
+  "comparison": "deep_minus_shallow",
+  "probe": "deep-shallow",
+  "model": "esm2_150M",
+  "gain": 0.0088013431731151,
+  "ci_lo": 0.006189240230433892,
+  "ci_hi": 0.011366253132660233,
+  "terms_ci_above_zero": 110,
+  "terms_auc_ge_0.7": 143,
+  "mean_auc": 0.6881169721915545
+ }
+]

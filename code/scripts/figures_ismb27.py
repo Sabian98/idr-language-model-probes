@@ -339,7 +339,7 @@ def fig_terms(model='prott5', label='ProtT5-XL'):
     axa.set_axisbelow(True)
     n_above = int((a.auc_plm_last > a.auc_comp).sum())
     axa.text(0.97, 0.05, f'{n_above} of {len(a)} terms above the diagonal', transform=axa.transAxes, ha='right', va='bottom', fontsize=6.0, color=INK2)
-    axa.legend(loc='upper left', fontsize=6.0, handletextpad=0.2, borderaxespad=0.2)
+    axa.legend(loc='lower right', bbox_to_anchor=(0.98, 0.13), fontsize=6.0, handletextpad=0.2, borderaxespad=0.0)   # the empty triangle below the diagonal
     letter(axa, 'a', dx=-0.24, dy=1.03)
     # b, the gain of every term for the five models
     axb = fig.add_axes([0.07, 0.09, 0.27, 0.20])
@@ -444,7 +444,7 @@ def fig_example(size='8M'):
     save(fig, 'fig_example')
 
 
-def fig_controls():
+def fig_controls(jcim=False):
     """Raw gain, family holdout gain and gain after adjusting for disorder scores and protein context, for the five models."""
     models = (('ESM-2 8M', '', 'summary_family_8M.csv'), ('ESM-2 35M', '_35M', 'summary_family_35M.csv'), ('ESM-2 150M', '_150M', 'summary_family_150M.csv'),
               ('ESM-2 650M', '_650M', 'summary_family_650M.csv'), ('ProtT5-XL', '_prott5', 'summary_family_prott5.csv'))
@@ -478,6 +478,13 @@ def fig_controls():
         ax.plot([], [], 'o', ms=4.8, mfc=f, mec=e, mew=0.9, label=nm)
     ax.plot([], [], color=REF, lw=1.6, label=f'Disorder scores and protein context alone ({ctx:.3f})')
     ax.legend(loc='lower left', bbox_to_anchor=(0.0, 1.0), ncol=2, handletextpad=0.3, columnspacing=1.6, borderaxespad=0.2)
+    if jcim:   # the journal version carries a panel letter because panels are added below the figure; written to the journal folder only
+        letter(ax, 'a', dx=-0.065, dy=1.13)
+        fig.canvas.draw()
+        capitalize(fig)
+        fig.savefig(os.path.join(P['project_root'], 'manuscript', 'jcim', 'figs', 'fig_controls.pdf'), facecolor='white', bbox_inches='tight')
+        plt.close(fig)
+        return
     save(fig, 'fig_controls')
 
 
